@@ -107,7 +107,9 @@ def define_env(env):
     def _strip_markdown(text):
         """Roughly strip Markdown formatting for a plain-text excerpt."""
         text = re.sub(r'\{\{.*?\}\}', '', text)  # strip Jinja macro calls, e.g. {{ post_nav(page.url) }}
-        text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+        text = re.sub(r'!\[([^\]]*)\]\([^)]+\)', '', text)  # omit Markdown images entirely (must run before the link regex below)
+        text = re.sub(r':[a-z0-9_-]+:', '', text)  # omit Material/emoji icon shortcodes, e.g. :material-play-circle:
+        text = re.sub(r'\[([^\]]*)\]\([^)]+\)', r'\1', text)  # links -> visible text (also matches empty-label links like [](url "title"))
         text = re.sub(r'[*_`#>]', '', text)
         return re.sub(r'\s+', ' ', text).strip()
 
