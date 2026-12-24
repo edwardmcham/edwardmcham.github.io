@@ -30,7 +30,7 @@ function getExternalIcon() {
  * those stay intentionally icon-free.
  */
 function initExternalLinks() {
-  document.querySelectorAll(".md-content a").forEach(function(link) {
+  document.querySelectorAll(".md-content a[href]").forEach(function(link) {
     var isSocial = link.classList.contains("md-social__link") || link.closest(".social-icons");
     var isPdf = link.href.endsWith(".pdf");
     var isExternal = link.hostname !== window.location.hostname || link.pathname.startsWith("/ChessSmackdown/");
