@@ -41,3 +41,36 @@ hide: [navigation, toc]
     </aside>
   </div>
 </section>
+
+<section class="cards-c" aria-label="Portfolio">
+  <p class="cards-c__all">
+    <a class="md-button d-only" href="portfolio.md">View full portfolio</a>
+    <a class="m-only" href="portfolio.md">View full portfolio »</a>
+  </p>
+  <div class="cards-c__grid">
+    <article class="card-c">
+      <img src="assets/images/hero/chess-set.png" alt="" loading="lazy">
+      <div class="card-c__body">
+        <h2>Chess Smackdown Rule Book</h2>
+        <p>A rules reference for a custom chess variant, single-sourced in MadCap Flare to an HTML5 site and a PDF.</p>
+        <p class="card-c__links">
+          <a href="https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm">HTML5</a>
+          <a href="https://edwardmcham.github.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf">PDF</a>
+          <a href="https://github.com/edwardmcham/ChessSmackdown">GitHub</a>
+        </p>
+      </div>
+    </article>
+    <article class="card-c">
+      <div class="card-c__soon">Coming soon</div>
+      <div class="card-c__body">
+        <h2>LMTV Operator Manual</h2>
+      </div>
+    </article>
+    <article class="card-c">
+      <div class="card-c__soon">Coming soon</div>
+      <div class="card-c__body">
+        <h2>Heartland TB Center CMS Manual</h2>
+      </div>
+    </article>
+  </div>
+</section>

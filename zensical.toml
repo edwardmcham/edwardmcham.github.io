@@ -20,14 +20,25 @@ nav = [
     { "Blog" = "blog.md" },
 ]
 
+# Load order matters: later files can override earlier ones.
 extra_css = [
-    "stylesheets/glightbox.min.css",
-    "stylesheets/extra.css",
+    "css/glightbox.min.css",
+    "css/themes.css",
+    "css/base.css",
+    "css/icons.css",
+    "css/header.css",
+    "css/footer.css",
+    "css/theme-menu.css",
+    "css/blog.css",
+    "css/home.css",
+    "css/home-hero.css",
+    "css/home-cards.css",
 ]
+
+# main.js is a module that imports the other files in docs/js.
 extra_javascript = [
-    "javascripts/glightbox.min.js",
-    "javascripts/extra.js",
-    "javascripts/home-c.js",
+    "js/glightbox.min.js",
+    { path = "js/main.js", type = "module" },
 ]
 
 [project.theme]
