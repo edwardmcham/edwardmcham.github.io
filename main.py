@@ -27,7 +27,7 @@ import zensical_ui
 # as an icon. Styled/colored per theme via the .new-badge class in
 # css/blog.css. Source: Pictogrammers Material Design Icons, "new-box".
 NEW_POST_BADGE = (
-    '<span class="new-badge">'
+    '<span class="new-badge" role="img" aria-label="New">'
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">'
     '<path d="M20,4C21.11,4 22,4.89 22,6V18C22,19.11 21.11,20 20,20H4C2.89,20 2,19.11 2,18V6C2,4.89 2.89,4 4,4H20'
     'M8.5,15V9H7.25V12.5L4.75,9H3.5V15H4.75V11.5L7.3,15H8.5'
@@ -124,11 +124,25 @@ def define_env(env):
     # -----------------------------------------------------------------
     _icon_cache = {}
 
+    # -----------------------------------------------------------------
+    # Portfolio cards — used by docs/index.md. Builds one card for each
+    # entry in data/portfolio.yml, in the same order as the file.
+    #
+    # Required: title, description, and either image, or status + icon.
+    # Optional: links (a list of name + url pairs), and date
+    # (YYYY-MM-DD), which shows a NEW badge for 14 days.
+    #
+    # Zensical's preview doesn't notice edits to the YAML file, so run
+    # start-site.bat after changing it.
+    # -----------------------------------------------------------------
     @env.macro
     def portfolio_cards():
-        """Build the home page's cards from zensical.toml."""
+        """Build the home page's cards from data/portfolio.yml."""
+        with open("data/portfolio.yml", encoding="utf-8") as f:
+            cards = yaml.safe_load(f)
+
         html = []
-        for card in env.conf["extra"]["cards"]:
+        for card in cards:
             if "image" in card:
                 top = f'<img src="{card["image"]}" alt="" loading="lazy">'
             else:
@@ -140,8 +154,15 @@ def define_env(env):
             if links:
                 links = f'<p class="card-c__links">{links}</p>'
 
+            badge = ""
+            if "date" in card:
+                card_date = datetime.fromisoformat(str(card["date"]))
+                if _is_new_post(card_date):
+                    badge = NEW_POST_BADGE
+
             html.append(f"""
               <article class="card-c">
+                {badge}
                 {top}
                 <div class="card-c__body">
                   <h2>{card["title"]}</h2>
