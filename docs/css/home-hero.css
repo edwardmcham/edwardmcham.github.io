@@ -20,7 +20,7 @@
   --hero-border: rgba(255, 255, 255, 0.14);
 
   /* Auto: blue-gray, on light and dark devices */
-  body:has(#__palette_0:checked) & {
+  :root:has(#__palette_0:checked) & {
     --hero-sky-top: #1a1e2a;
     --hero-sky-bottom: #0b0d13;
     --hero-accent: #a9b8d4;
@@ -120,7 +120,7 @@
   inset: 0;
   background: var(--hero-moon);
   opacity: var(--hero-moon-opacity);
-  mask: url("../assets/images/hero/moon-mask.png") center / 100% 100% no-repeat;
+  mask: url("../assets/images/hero/moon-mask.webp") center / 100% 100% no-repeat;
   mix-blend-mode: color;
   pointer-events: none;
 }
@@ -161,7 +161,7 @@
 
 /* --- Intro: name, summary, buttons and contact icons --------------------- */
 .md-typeset .hero-c {
-  h1 {
+  & h1 {
     margin: 0.8rem 0 0.4rem;
     color: #fff;
     font-size: 2.2rem;
@@ -221,7 +221,7 @@
     gap: 0.8em;
     font-size: 0.6rem;
 
-    a:last-child {
+    & a:last-child {
       margin-left: 0;
       color: var(--hero-accent);
     }
@@ -257,7 +257,7 @@
 }
 
 .md-typeset .hero-c {
-  h2 {
+  & h2 {
     margin: 0;
     color: #fff;
     font-size: 1rem;
@@ -268,7 +268,7 @@
     margin: 0;
     list-style: none;
 
-    li {
+    & li {
       margin: 0;
       padding: 0.5rem 0;
       border-bottom: 1px solid var(--hero-border);
@@ -313,7 +313,7 @@
     display: none;
   }
 
-  button {
+  & button {
     min-width: 2.2rem;
     padding: 0.35rem 0.5rem;
     border-radius: 1rem;

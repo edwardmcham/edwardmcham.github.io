@@ -38,7 +38,7 @@
   border-radius: 0.6rem;
   background: var(--md-default-fg-color--lightest);
 
-  img,
+  & img,
   .card-c__soon {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -46,7 +46,7 @@
     object-position: top;
   }
 
-  img {
+  & img {
     border-radius: 0.55rem 0.55rem 0 0; /* rounds the top corners to match the card */
   }
 
@@ -75,7 +75,7 @@
     top: -0.9rem;
     left: -0.8rem;
     
-    svg {
+    & svg {
       display: block;
       width: 2.2rem;
       height: 2.2rem;

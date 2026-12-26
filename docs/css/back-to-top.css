@@ -23,17 +23,20 @@
     transform: translateY(0.2rem);
   }
 
-  &:hover {
-    border-color: rgba(255, 255, 255, 0.5);
-    filter: brightness(1.2);
+  /* Only for a mouse: on a touch screen, hover styles stay on after a tap */
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      filter: brightness(1.2);
+    }
   }
-
+  
   &:focus-visible {
     outline: 2px solid var(--md-typeset-a-color);
     outline-offset: 3px;
   }
 
-  svg {
+  & svg {
     width: 1.1rem;
     height: 1.1rem;
   }
