@@ -15,6 +15,7 @@ import re
 import glob
 from datetime import datetime, timedelta
 import yaml
+import zensical_ui
 
 # "New post" badge appended after a post title by recent_posts() and
 # all_posts_grouped() when that post's front matter `date` is within
@@ -73,6 +74,38 @@ def define_env(env):
             parts.append('[:{}:]({} "{}")'.format(icon, link, entry["name"]))
 
         return '<span class="social-icons">\n' + "\n".join(parts) + "\n</span>"
+
+    @env.macro
+    def social_icons_html():
+        """
+        Same icon row as social_icons(), returned as finished HTML.
+
+        social_icons() returns Markdown, which Zensical leaves as plain
+        text inside a raw HTML block such as the home page hero. This
+        version reads each icon's SVG from Zensical's own icon folder,
+        so it works anywhere, at any indentation.
+        """
+        extra = env.conf.get("extra", {})
+        icons_dir = os.path.join(os.path.dirname(zensical_ui.__file__), "templates", ".icons")
+
+        parts = []
+        for entry in extra.get("social", []):
+            if "envelope" in entry["icon"]:
+                link = "mailto:" + extra.get("site_author_email", "")
+            else:
+                link = entry["link"]
+
+            with open(os.path.join(icons_dir, entry["icon"] + ".svg"), encoding="utf-8") as f:
+                svg = f.read()
+
+            parts.append(
+                '<a href="{link}" title="{name}" aria-label="{name}">'
+                '<span class="twemoji" aria-hidden="true">{svg}</span></a>'.format(
+                    link=link, name=entry["name"], svg=svg
+                )
+            )
+
+        return '<span class="social-icons">' + "".join(parts) + "</span>"
 
     # -----------------------------------------------------------------
     # Icon file cache — used by recent_posts(), post_nav(), and
