@@ -48,31 +48,6 @@ hide: [navigation, toc]
     <a class="m-only" href="portfolio.md">View full portfolio »</a>
   </p>
   <div class="cards-c__grid">
-    <article class="card-c">
-      <img src="assets/images/hero/chess-set.png" alt="" loading="lazy">
-      <div class="card-c__body">
-        <h2>Chess Smackdown Rule Book</h2>
-        <p>A rules reference for a custom chess variant, single-sourced in MadCap Flare to an HTML5 site and a PDF.</p>
-        <p class="card-c__links">
-          <a href="https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm">HTML5</a>
-          <a href="https://edwardmcham.github.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf">PDF</a>
-          <a href="https://github.com/edwardmcham/ChessSmackdown">GitHub</a>
-        </p>
-      </div>
-    </article>
-    <article class="card-c">
-      <div class="card-c__soon">{{ icon_svg("lucide/calendar-clock") }}Coming soon</div>
-      <div class="card-c__body">
-        <h2>emcham.io Developer Guide</h2>
-        <p>How this site is built and maintained, from its themes and custom macros to deployment with GitHub Actions.</p>
-      </div>
-    </article>
-    <article class="card-c">
-      <div class="card-c__soon">{{ icon_svg("lucide/pencil") }}In progress</div>
-      <div class="card-c__body">
-        <h2>New Life Church Website Redesign</h2>
-        <p>A team project to move a church website from WordPress to Astro and Markdown, in English, Russian, and Ukrainian.</p>
-      </div>
-    </article>
+    {{ portfolio_cards() }}
   </div>
 </section>
