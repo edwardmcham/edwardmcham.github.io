@@ -1,0 +1,67 @@
+/* Home page: portfolio cards. Markup: docs/index.md */
+
+.cards-c {
+  box-sizing: border-box;
+  max-width: 61rem;
+  margin: auto;
+  padding: 1.6rem 1.2rem 2.4rem;
+}
+
+.md-typeset .cards-c__all {
+  margin: 0 0 0.8rem;
+  text-align: end;
+}
+
+.cards-c__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.card-c {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+  background: var(--md-default-fg-color--lightest);
+
+  img,
+  .card-c__soon {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .card-c__soon {
+    display: grid;
+    place-items: center;
+    border-bottom: 1px dashed var(--md-default-fg-color--light);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card-c__body {
+    padding: 0.8rem 1rem 1rem;
+  }
+
+  .card-c__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    font-weight: 600;
+  }
+
+  .md-typeset & h2 {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .md-typeset & p {
+    margin: 0 0 0.6rem;
+    font-size: 0.7rem;
+  }
+}
