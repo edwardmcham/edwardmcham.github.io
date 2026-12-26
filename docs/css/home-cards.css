@@ -31,9 +31,9 @@
 }
 
 .card-c {
+  position: relative; /* lets the NEW badge sit in the corner */
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 0.6rem;
   background: var(--md-default-fg-color--lightest);
@@ -44,6 +44,10 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     object-position: top;
+  }
+
+  img {
+    border-radius: 0.55rem 0.55rem 0 0; /* rounds the top corners to match the card */
   }
 
   .card-c__soon {
@@ -64,6 +68,19 @@
     fill: none;
     stroke: var(--md-typeset-a-color);
     stroke-width: 1.5;
+  }
+
+  .new-badge {
+    position: absolute;
+    top: -0.9rem;
+    left: -0.8rem;
+    
+    svg {
+      display: block;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: linear-gradient(var(--md-default-bg-color) 0 0) center / 75% 50% no-repeat; /* fills the letters */
+    }
   }
 
   .card-c__body {
