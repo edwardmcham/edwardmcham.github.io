@@ -45,25 +45,32 @@ custom_dir = "overrides"   # -> overrides/partials/social.html
 text = "Montserrat"
 code = "JetBrains Mono"
 
-# Palette toggle for automatic mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 0 Auto: follows the device
 media = "(prefers-color-scheme)"
+primary = "emc-auto"
 toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
+toggle.name = "Auto"
 
-# Palette toggle for light mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 1 Light
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "emc-light"
 toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
+toggle.name = "Light"
 
-# Palette toggle for dark mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 2 Sepia
+media = "(prefers-color-scheme: light)"
+scheme = "sepia"
+primary = "emc-sepia"
+toggle.icon = "lucide/book-open"
+toggle.name = "Sepia"
+
+[[project.theme.palette]]          # 3 Dark
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "emc-dark"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to system preference"
+toggle.name = "Dark"
 
 # -----------------------------------------------------------------------
 # site_author_email declared before the social array that depends on it,

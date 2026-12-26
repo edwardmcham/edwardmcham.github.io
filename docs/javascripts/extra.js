@@ -167,10 +167,6 @@ function initThemeMenu() {
   if (!menu || menu.dataset.ready) return;
   menu.dataset.ready = "true";
 
-  // On page load, check the saved theme, or Auto on a first visit.
-  var saved = __md_get("__palette");
-  var active = document.getElementById("__palette_" + (saved ? saved.index : 0));
-  if (active) active.checked = true;
   document.addEventListener("click", function(event) {
     if (!event.target.closest(".emc-theme summary")) menu.open = false;
   });
