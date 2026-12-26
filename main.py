@@ -124,6 +124,34 @@ def define_env(env):
     # -----------------------------------------------------------------
     _icon_cache = {}
 
+    @env.macro
+    def portfolio_cards():
+        """Build the home page's cards from zensical.toml."""
+        html = []
+        for card in env.conf["extra"]["cards"]:
+            if "image" in card:
+                top = f'<img src="{card["image"]}" alt="" loading="lazy">'
+            else:
+                top = f'<div class="card-c__soon">{icon_svg(card["icon"])}{card["status"]}</div>'
+
+            links = ""
+            for link in card.get("links", []):
+                links += f'<a href="{link["url"]}">{link["name"]}</a>\n'
+            if links:
+                links = f'<p class="card-c__links">{links}</p>'
+
+            html.append(f"""
+              <article class="card-c">
+                {top}
+                <div class="card-c__body">
+                  <h2>{card["title"]}</h2>
+                  <p>{card["description"]}</p>
+                  {links}
+                </div>
+              </article>""")
+        return "".join(html)
+
+        
     def _read_icon(name):
         """Read one .svg file from docs/assets/icons/ once, cache it."""
         if name not in _icon_cache:

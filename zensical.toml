@@ -146,6 +146,29 @@ icon = "fontawesome/solid/file-pdf"
 link = "assets/RESUME_EDWARD_McHAM_Senior_Technical_Writer_Documentation_Engineer.pdf"
 name = "Download PDF resume »"
 
+# Portfolio cards on the home page
+[[project.extra.cards]]
+image = "assets/images/hero/chess-set.png"
+title = "Chess Smackdown Rule Book"
+description = "A rules reference for a custom chess variant, single-sourced in MadCap Flare to an HTML5 site and a PDF."
+links = [
+    { name = "HTML5", url = "https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm" },
+    { name = "PDF", url = "https://edwardmcham.github.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf" },
+    { name = "GitHub", url = "https://github.com/edwardmcham/ChessSmackdown" },
+]
+
+[[project.extra.cards]]
+status = "Coming Soon"
+icon = "lucide/calendar-clock"
+title = "emcham.io Diátaxis Project"
+description = "How this site is built and maintained, from its themes and custom macros to deployment with GitHub Actions."
+
+[[project.extra.cards]]
+status = "In progress"
+icon = "lucide/pencil"
+title = "New Life Church Website Redesign"
+description = "A team project to move a church website from WordPress to Astro and Markdown, in English, Russian, and Ukrainian."
+
 # -----------------------------------------------------------------------
 # Markdown extensions, grouped: core parsing first, then feature-
 # specific integrations built on top of it.
