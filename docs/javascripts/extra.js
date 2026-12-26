@@ -158,6 +158,27 @@ function initBlogControls() {
   });
 }
 
+/**
+ * Theme menu: close it after a choice, a click elsewhere, or Escape.
+ * Runs once, because the header stays in place between pages.
+ */
+function initThemeMenu() {
+  var menu = document.querySelector(".emc-theme");
+  if (!menu || menu.dataset.ready) return;
+  menu.dataset.ready = "true";
+
+  // On page load, check the saved theme, or Auto on a first visit.
+  var saved = __md_get("__palette");
+  var active = document.getElementById("__palette_" + (saved ? saved.index : 0));
+  if (active) active.checked = true;
+  document.addEventListener("click", function(event) {
+    if (!event.target.closest(".emc-theme summary")) menu.open = false;
+  });
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") menu.open = false;
+  });
+}
+
 /* -----------------------------------------------------------------------
    Single subscription — runs everything above, in order, on every
    page view.
@@ -169,4 +190,5 @@ document$.subscribe(function() {
   initPipeSeparators();
   initNavIcons();
   initBlogControls();
+  initThemeMenu();
 });
