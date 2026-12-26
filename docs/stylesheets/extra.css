@@ -464,3 +464,97 @@
     height: 2em;
   }
 }
+
+/* --- Option C themes ------------------------------------------------ */
+[data-md-color-primary="emc-auto"] {
+  --md-primary-fg-color:#2f3b52;
+  --md-typeset-a-color:#3d5a8a;
+}
+[data-md-color-scheme="slate"][data-md-color-primary="emc-auto"] {
+  --md-typeset-a-color:#a9b8d4;
+}
+[data-md-color-primary="emc-light"] {
+  --md-primary-fg-color:#3a3d44;
+  --md-typeset-a-color:#4a4f58;
+}
+[data-md-color-primary="emc-sepia"] {
+  --md-primary-fg-color:#6b4a2b;
+  --md-typeset-a-color:#7a4e24;
+}
+[data-md-color-primary="emc-dark"] {
+  --md-primary-fg-color:#8b0000;
+  --md-typeset-a-color:#e06a6a;
+}
+[data-md-color-scheme="sepia"] {
+  --md-default-bg-color:#f4ecd8;   /* paper */
+  --md-default-fg-color:#3b2f22;   /* ink */
+}
+
+/* --- Theme menu ------------------------------------------------------- */
+.emc-theme {
+  position: relative;
+}
+
+.emc-theme summary {
+  list-style: none;
+}
+
+.emc-theme summary::-webkit-details-marker {
+  display: none;
+}
+
+.emc-theme__list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  min-width: 8rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border-radius: .2rem;
+  box-shadow: var(--md-shadow-z2);
+  padding: .2rem 0;
+  font-size: .7rem;
+}
+
+.emc-theme__list label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .6rem;
+  cursor: pointer;
+}
+
+.emc-theme__list label:hover {
+  background: var(--md-default-fg-color--lightest);
+}
+
+.emc-theme__list svg {
+  width: .9rem;
+  height: .9rem;
+}
+
+/* Focus ring on the menu button when you Tab to the theme choices */
+form:has(.md-option:focus-visible) ~ .emc-theme summary {
+  outline: 2px solid currentColor;
+}
+
+/* Menu button shows the active theme's icon */
+.emc-theme__now {
+  display: none;
+}
+
+form:has(#__palette_0:checked) ~ .emc-theme .emc-theme__now[data-i="0"],
+form:has(#__palette_1:checked) ~ .emc-theme .emc-theme__now[data-i="1"],
+form:has(#__palette_2:checked) ~ .emc-theme .emc-theme__now[data-i="2"],
+form:has(#__palette_3:checked) ~ .emc-theme .emc-theme__now[data-i="3"] {
+  display: block;
+}
+
+/* Check mark on the active theme */
+form:has(#__palette_0:checked) ~ .emc-theme label[data-i="0"]::after,
+form:has(#__palette_1:checked) ~ .emc-theme label[data-i="1"]::after,
+form:has(#__palette_2:checked) ~ .emc-theme label[data-i="2"]::after,
+form:has(#__palette_3:checked) ~ .emc-theme label[data-i="3"]::after {
+  content: "\2713";
+  margin-inline-start: auto;
+}
