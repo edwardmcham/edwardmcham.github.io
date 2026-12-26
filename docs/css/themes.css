@@ -1,0 +1,54 @@
+/* Theme colors: site-wide variables, one set per palette in zensical.toml.
+   Change a color here and it changes everywhere it is used. */
+
+:root {
+  --emc-badge: currentColor;
+  --emc-new: darkred;
+  --emc-new-shadow: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.45));
+  --emc-pdf: darkred;
+}
+
+/* Light and dark base colors */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ececec;
+}
+
+[data-md-color-scheme="sepia"] {
+  --md-default-bg-color: #f4ecd8; /* paper */
+  --md-default-fg-color: #3b2f22; /* ink */
+}
+
+[data-md-color-scheme="slate"] {
+  --emc-badge: #f2d28c; /* creamy yellow */
+  --emc-new: #2ecc71;
+  --emc-new-shadow: drop-shadow(0 0 4px #2ecc71);
+  --emc-post-nav: #f5e6b3; /* pale yellow */
+}
+
+/* Link and accent colors for the four themes. Auto is matched by its menu
+   choice, because Zensical swaps in Light's or Dark's name while Auto is on. */
+body:has(#__palette_0:checked) {
+  --emc-button-hover: var(--md-typeset-a-color);
+  --md-primary-fg-color: #2f3b52;
+  --md-typeset-a-color: #344d77;
+
+  &[data-md-color-scheme="slate"] {
+    --md-typeset-a-color: #a9b8d4;
+  }
+}
+
+[data-md-color-primary="emc-light"] {
+  --md-primary-fg-color: #3a3d44;
+  --md-typeset-a-color: #494d56;
+}
+
+[data-md-color-primary="emc-sepia"] {
+  --md-primary-fg-color: #6b4a2b;
+  --md-typeset-a-color: #6b4520;
+}
+
+[data-md-color-primary="emc-dark"] {
+  --emc-button-hover: #c8cad0; /* light gray */
+  --md-primary-fg-color: #7b1e3a; /* maroon */
+  --md-typeset-a-color: #df8199; /* lighter, so links stay readable */
+}

@@ -25,7 +25,7 @@ import zensical_ui
 # HTML dropped into the page, so it bypasses markdown's emoji-shortcode
 # processing and the shortcode text would render literally instead of
 # as an icon. Styled/colored per theme via the .new-badge class in
-# extra.css. Source: Pictogrammers Material Design Icons, "new-box".
+# css/blog.css. Source: Pictogrammers Material Design Icons, "new-box".
 NEW_POST_BADGE = (
     '<span class="new-badge">'
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">'
@@ -106,6 +106,16 @@ def define_env(env):
             )
 
         return '<span class="social-icons">' + "".join(parts) + "</span>"
+
+    @env.macro
+    def icon_svg(name):
+        """
+        Return one of Zensical's own icons as SVG, for use inside raw
+        HTML, for example {{ icon_svg("lucide/hammer") }}.
+        """
+        icons_dir = os.path.join(os.path.dirname(zensical_ui.__file__), "templates", ".icons")
+        with open(os.path.join(icons_dir, name + ".svg"), encoding="utf-8") as f:
+            return '<span class="card-c__icon" aria-hidden="true">' + f.read() + "</span>"
 
     # -----------------------------------------------------------------
     # Icon file cache — used by recent_posts(), post_nav(), and
@@ -283,7 +293,7 @@ def define_env(env):
         Return every post, grouped by "Month Year" (most recent group
         first), each group as a collapsible <details> block, expanded
         by default. Includes Expand All / Collapse All buttons at the
-        top; extra.js wires up their click behavior.
+        top; js/blog-controls.js wires up their click behavior.
 
         Uses _post_url() (absolute paths) rather than recent_posts()'s
         relative paths, since this macro is called from blog.md, which

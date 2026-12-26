@@ -1,0 +1,25 @@
+/* Footer: certification badge, its pop-up caption and the social icons. */
+
+.md-badge {
+  max-height: 75px;
+}
+
+.md-social {
+  align-items: center;
+}
+
+/* Caption links in the GLightbox pop-up use the site's link color */
+.gslide-description a,
+.glightbox-mobile .glightbox-container .gslide-desc a {
+  color: var(--md-typeset-a-color, var(--md-primary-fg-color));
+
+  &:hover {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .glightbox-mobile .glightbox-container .gslide-title {
+    font-size: 1rem;
+  }
+}

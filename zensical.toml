@@ -29,10 +29,12 @@ extra_css = [
     "css/header.css",
     "css/footer.css",
     "css/theme-menu.css",
+    "css/back-to-top.css",
     "css/blog.css",
     "css/home.css",
     "css/home-hero.css",
     "css/home-cards.css",
+    "css/home-responsive.css",
 ]
 
 # main.js is a module that imports the other files in docs/js.
@@ -52,6 +54,9 @@ features = [
 ]
 favicon = "assets/images/favicon.png"
 custom_dir = "overrides"   # -> overrides/partials/social.html
+
+[project.theme.icon]
+top = "lucide/arrow-up"
 
 [project.theme.font]
 text = "Montserrat"
