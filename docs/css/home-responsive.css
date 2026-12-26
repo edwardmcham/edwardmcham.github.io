@@ -1,0 +1,53 @@
+/* Home page on tablets and phones. Loads last, so it can override
+   home.css, home-hero.css and home-cards.css. */
+
+/* Tablet: posts move under the intro, two cards in a row */
+@media (max-width: 1023px) {
+  .hero-c__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .cards-c__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone, either way up */
+@media (max-width: 719px), (max-height: 500px) and (max-width: 999px) {
+  .hero-c__in {
+    padding: 3.2rem 0.8rem 1.6rem;
+  }
+
+  .hero-c__orbit {
+    width: 7.5rem;
+  }
+
+  .md-typeset .hero-c h1 {
+    font-size: 1.6rem;
+  }
+
+  .cards-c {
+    padding: 1.2rem 0.8rem 1.6rem;
+  }
+
+  /* Swap the desktop buttons for text links */
+  .d-only {
+    display: none !important;
+  }
+
+  .m-only {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 2.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}
+
+/* Phone held upright: one card in a row */
+@media (max-width: 719px) {
+  .cards-c__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

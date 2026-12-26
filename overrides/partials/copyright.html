@@ -6,7 +6,8 @@
 </div>
 <div class="md-copyright">
   &copy; <span id="copyright-year"></span> <a href="mailto:{{ config.extra.site_author_email }}">{{ config.site_author }}</a>. All rights reserved.<br />
-{% if config.extra.generator != false %}
-    Made with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical {{ generator | replace("zensical-", "") }}</a>.
-{% endif %}
+  No reuse, copying, or distribution without written consent.<br />
+  {% if config.extra.generator != false %}
+      Made with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical v{{ generator | replace("zensical-", "") }}</a>.
+  {% endif %}
 </div>

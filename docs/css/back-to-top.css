@@ -1,0 +1,53 @@
+/* Back to top button: a round icon in the header color, at the lower
+   right. js/back-to-top.js shows and hides it. */
+
+[data-md-component="top"].md-top {
+  --size: 2.2rem;
+
+  inset-inline-end: 0.8rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent; /* shows on hover */
+  border-radius: 50%;
+  background-color: var(--md-primary-fg-color);
+  color: #fff;
+  font-size: 0; /* hides the words, but screen readers still read them */
+  transform: none;
+
+  &[hidden] {
+    transform: translateY(0.2rem);
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    filter: brightness(1.2);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--md-typeset-a-color);
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  /* Sit above the page contents button on tablets and phones */
+  @media (max-width: 959px) {
+    inset-inline-end: 0.65rem;
+    bottom: 4rem;
+  }
+}
+
+/* Keep the footer clear of both buttons at the end of the page */
+@media (max-width: 959px) {
+  .md-footer-meta__inner {
+    padding-inline-end: 3rem;
+  }
+}

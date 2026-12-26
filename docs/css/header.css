@@ -1,0 +1,41 @@
+/* Header bar and nav tabs. Each theme's color is --md-primary-fg-color in
+   themes.css. Theme menu: theme-menu.css */
+
+.md-header,
+.md-tabs {
+  background-color: var(--md-primary-fg-color);
+  color: #fff;
+}
+
+.md-header__button,
+.md-tabs__link {
+  outline-color: #fff;
+}
+
+.md-tabs__link {
+  opacity: 0.9;
+}
+
+.md-tabs__item--active {
+  border-bottom-color: #fff;
+}
+
+/* The search box uses the page's text colors, so reset them to white */
+.md-search__button {
+  --md-default-fg-color: #fff;
+  --md-default-fg-color--lighter: rgba(255, 255, 255, 0.25);
+  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.15);
+  --md-default-bg-color--light: rgba(0, 0, 0, 0.25);
+}
+
+/* Move the theme menu and search box to the right edge. Zensical saves an
+   empty space there for a repository link, which this site doesn't use. */
+.md-header__source:not(:has(*)) {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .md-header__inner {
+    padding-inline-end: 1.2rem;
+  }
+}

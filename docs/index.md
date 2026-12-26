@@ -9,8 +9,8 @@ hide: [navigation, toc]
   <div class="hero-c__speed" role="group" aria-label="Animation speed">
     <button type="button" data-speed="0" aria-pressed="false">Pause</button>
     <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
-    <button type="button" data-speed="1" aria-pressed="true">1×</button>
-    <button type="button" data-speed="2" aria-pressed="false">2×</button>
+    <button type="button" data-speed="1" aria-pressed="false">1×</button>
+    <button type="button" data-speed="2" aria-pressed="true">2×</button>
   </div>
   <div class="hero-c__in">
     <div class="hero-c__me">
@@ -37,14 +37,14 @@ hide: [navigation, toc]
         </div>
         {{ recent_posts(3) }}
       </div>
-      <a class="md-button d-only" href="blog.md">View all posts</a>
+      <a class="md-button d-only" href="blog.md">View all posts »</a>
     </aside>
   </div>
 </section>
 
 <section class="cards-c" aria-label="Portfolio">
   <p class="cards-c__all">
-    <a class="md-button d-only" href="portfolio.md">View full portfolio</a>
+    <a class="md-button d-only" href="portfolio.md">View full portfolio »</a>
     <a class="m-only" href="portfolio.md">View full portfolio »</a>
   </p>
   <div class="cards-c__grid">
@@ -61,15 +61,17 @@ hide: [navigation, toc]
       </div>
     </article>
     <article class="card-c">
-      <div class="card-c__soon">Coming soon</div>
+      <div class="card-c__soon">{{ icon_svg("lucide/calendar-clock") }}Coming soon</div>
       <div class="card-c__body">
-        <h2>LMTV Operator Manual</h2>
+        <h2>emcham.io Developer Guide</h2>
+        <p>How this site is built and maintained, from its themes and custom macros to deployment with GitHub Actions.</p>
       </div>
     </article>
     <article class="card-c">
-      <div class="card-c__soon">Coming soon</div>
+      <div class="card-c__soon">{{ icon_svg("lucide/pencil") }}In progress</div>
       <div class="card-c__body">
-        <h2>Heartland TB Center CMS Manual</h2>
+        <h2>New Life Church Website Redesign</h2>
+        <p>A team project to move a church website from WordPress to Astro and Markdown, in English, Russian, and Ukrainian.</p>
       </div>
     </article>
   </div>

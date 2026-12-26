@@ -1,0 +1,28 @@
+/* Home page: full-width frame. The hero is in home-hero.css.
+   Markup: overrides/home.html */
+
+.md-main__inner:has(.emc-home) {
+  max-width: none;
+  margin-top: 0;
+}
+
+.md-content.emc-home {
+  max-width: none;
+  padding-right: 0;
+
+  & > .md-content__inner {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* Links that show only on phones.. */
+.m-only {
+  display: none !important;
+}
