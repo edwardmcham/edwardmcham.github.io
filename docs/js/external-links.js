@@ -1,6 +1,6 @@
 /* Opens external links and PDFs in a new tab, and adds an arrow icon to
    external links. Contact icons don't get an arrow. */
-import { loadIcon } from "./icon-loader.js";
+import { loadIcon } from "./icon-loader.min.js";
 
 const LINKS = ".md-content a[href]";
 const CONTACT_ICONS = ".social-icons, .md-social__link";

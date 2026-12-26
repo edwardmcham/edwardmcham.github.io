@@ -1,7 +1,7 @@
 - title: Chess Smackdown Rule Book
   date: 2026-08-11
   description: A rules reference for a custom chess variant, single-sourced in MadCap Flare to an HTML5 site and a PDF.
-  image: assets/images/hero/chess-set.png
+  image: assets/images/hero/chess-set.webp
   links:
     - name: HTML5
       url: https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm
@@ -10,12 +10,12 @@
     - name: GitHub
       url: https://github.com/edwardmcham/ChessSmackdown
 
-- title: emcham.io Diátaxis Project
-  description: How this site is built and maintained, from its themes and custom macros to deployment with GitHub Actions.
-  status: Coming Soon
-  icon: lucide/calendar-clock
-
 - title: New Life Church Website Redesign
   description: A team project to move a church website from WordPress to Astro and Markdown, in English, Russian, and Ukrainian.
   status: In Progress
   icon: lucide/pencil
+  
+- title: emcham.io Diátaxis Project
+  description: How this site is built and maintained, from its themes and custom macros to deployment with GitHub Actions.
+  status: Coming Soon
+  icon: lucide/calendar-clock

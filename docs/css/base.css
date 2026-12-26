@@ -10,12 +10,12 @@
 }
 
 .md-typeset {
-  h1 {
+  & h1 {
     font-weight: 450;
   }
 
-  h2,
-  h3 {
+  & h2,
+  & h3 {
     font-weight: 350;
   }
 }

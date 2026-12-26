@@ -190,3 +190,15 @@ height = "auto"
 # site-wide, not just on pages that opt in individually.
 [project.markdown_extensions.zensical.extensions.macros]
 render_by_default = true
+
+[project.plugins.minify]
+minify_html = true
+minify_css = true
+minify_js = true
+css_files = ["css/*.css"]
+js_files = ["js/*.js"]
+minify_inline_css = true
+minify_inline_js = true
+
+[project.plugins.privacy]
+assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"]

@@ -41,7 +41,7 @@
   gap: 0.5em;
 
   /* The PDF icon is always last, so it moves to the far right */
-  a:last-child {
+  & a:last-child {
     margin-left: auto;
     color: var(--emc-pdf);
 
