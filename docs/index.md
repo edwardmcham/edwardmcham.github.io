@@ -8,10 +8,10 @@ hide: [navigation, toc]
 <section class="hero-c" aria-label="Introduction">
   <canvas class="hero-c__sky" aria-hidden="true"></canvas>
   <div class="hero-c__speed" role="group" aria-label="Animation speed">
-    <button type="button" data-speed="0" aria-pressed="false">Pause</button>
-    <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
-    <button type="button" data-speed="1" aria-pressed="false">1×</button>
-    <button type="button" data-speed="2" aria-pressed="true">2×</button>
+    <button type="button" data-speed="0" aria-pressed="false" aria-label="Pause" title="Pause">{{ icon_svg("lucide/pause") }}</button>
+    <button type="button" data-speed="0.5" aria-pressed="false" aria-label="slow" title="Slow">0.5×</button>
+    <button type="button" data-speed="1" aria-pressed="false" aria-label="normal speed" title="Normal speed">1×</button>
+    <button type="button" data-speed="2" aria-pressed="true" aria-label="fast" title="Fast">2×</button>
   </div>
   <div class="hero-c__in">
     <div class="hero-c__me">
