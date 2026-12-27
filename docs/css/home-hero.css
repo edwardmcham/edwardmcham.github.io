@@ -322,6 +322,16 @@
     cursor: pointer;
     transition: background-color 125ms;
 
+    /* Pause icon */
+    & svg {
+      display: block;
+      width: 0.7rem;
+      height: 0.7rem;
+      margin: auto;
+      fill: currentColor;
+      stroke: none;
+    }
+    
     &:not([aria-pressed="true"]):hover {
       background: color-mix(in srgb, var(--hero-accent) 20%, transparent);
     }
