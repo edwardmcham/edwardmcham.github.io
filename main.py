@@ -71,8 +71,8 @@ def define_env(env):
             else:
                 link = entry["link"]
 
-            parts.append('[:{}:]({} "{}")'.format(icon, link, entry["name"]))
-
+            parts.append('[:{}:]({} "{}"){{ data-goatcounter-click="{}" }}'.format(icon, link, entry["name"], entry["count"]))
+            
         return '<span class="social-icons">\n' + "\n".join(parts) + "\n</span>"
 
     @env.macro
@@ -101,9 +101,9 @@ def define_env(env):
                 svg = f.read()
 
             parts.append(
-                '<a href="{link}" title="{name}" aria-label="{name}">'
+                '<a href="{link}" title="{name}" aria-label="{name}" data-goatcounter-click="{count}">'
                 '<span class="twemoji" aria-hidden="true">{svg}</span></a>'.format(
-                    link=link, name=entry["name"], svg=svg
+                    link=link, name=entry["name"], svg=svg, count=entry["count"]
                 )
             )
 
