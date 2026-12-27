@@ -23,8 +23,7 @@ hide: [navigation, toc]
       <h1>EDWARD McHAM</h1>
       <p class="hero-c__sum">Senior Technical Writer / Documentation Engineer who enjoys using AI to automate and streamline information architecture workflows and enhance user experience.</p>
       <p class="hero-c__cta">
-        <a class="md-button md-button--primary" href="assets/RESUME_EDWARD_McHAM_Senior_Technical_Writer_Documentation_Engineer.pdf" data-goatcounter-click="resume-pdf">Resume (PDF)</a>
-        <a class="md-button" href="mailto:{{ config.extra.site_author_email }}" data-goatcounter-click="collaborate">Collaborate</a>
+        <a class="md-button md-button--primary" href="assets/RESUME_EDWARD_McHAM_Senior_Technical_Writer_Documentation_Engineer.pdf" data-goatcounter-click="resume-pdf"><span class="hero-c__pdf" role="img" aria-label="PDF" title="PDF">{{ icon_svg("fontawesome/solid/file-pdf") }}</span> Resume</a>
       </p>
       <div class="hero-c__social">
         {{ social_icons_html() }}
