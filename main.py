@@ -90,6 +90,8 @@ def define_env(env):
 
         parts = []
         for entry in extra.get("social", []):
+            if "file-pdf" in entry["icon"]:
+                continue  # the Resume button already links to the PDF
             if "envelope" in entry["icon"]:
                 link = "mailto:" + extra.get("site_author_email", "")
             else:
