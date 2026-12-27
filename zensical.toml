@@ -111,31 +111,31 @@ site_author_email = "edward.mcham@gmail.com"
 icon = "fontawesome/solid/envelope"
 link = ""
 name = "Email Eddie »"
+count = "email"
 
 [[project.extra.social]]
 icon = "fontawesome/solid/phone"
 link = "tel:+19034311974"
 name = "Call Eddie »"
+count = "phone"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/linkedin"
 link = "https://www.linkedin.com/in/edwardmcham/"
 name = "Eddie on LinkedIn »"
-
-[[project.extra.social]]
-icon = "fontawesome/solid/globe"
-link = "https://emcham.io"
-name = "Website »"
+count = "linkedin"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
 link = "https://github.com/edwardmcham"
 name = "Eddie on GitHub »"
+count = "github"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/youtube"
 link = "https://www.youtube.com/@emcham-io/playlists"
 name = "Eddie on YouTube »"
+count = "youtube"
 
 # Stored relative to docs/ (no leading "../"). The footer template
 # applies Zensical's `| url` filter to this one link so it resolves
@@ -145,6 +145,7 @@ name = "Eddie on YouTube »"
 icon = "fontawesome/solid/file-pdf"
 link = "assets/RESUME_EDWARD_McHAM_Senior_Technical_Writer_Documentation_Engineer.pdf"
 name = "Download PDF resume »"
+count = "resume-pdf"
 
 # -----------------------------------------------------------------------
 # Markdown extensions, grouped: core parsing first, then feature-
@@ -153,6 +154,10 @@ name = "Download PDF resume »"
 
 # Allows Markdown syntax inside raw HTML blocks flagged markdown="1".
 [project.markdown_extensions.md_in_html]
+
+# Allows { attribute="value" } after a Markdown link. social_icons() in
+# main.py uses it to add GoatCounter click names on the Resume page.
+[project.markdown_extensions.attr_list]
 
 # Highlight is required alongside SuperFences below -- it's what
 # SuperFences uses internally to perform syntax highlighting on code
