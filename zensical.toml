@@ -9,7 +9,7 @@
 site_name = "emcham.io"
 site_description = "EDWARD McHAM | Senior Technical Writer / Documentation Engineer"
 site_author = "Edward McHam"
-site_url = "https://edwardmcham.github.io/"
+site_url = "https://emcham.io/"
 
 # "Blog" points to index.md — the home page doubles as the blog's
 # landing page rather than having its own separate blog/index.md.
