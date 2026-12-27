@@ -37,8 +37,16 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  width: 100%;
-  gap: 0.5em;
+  margin-left: -0.5rem; /* lines the first icon up with the text */
+  gap: 0;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem; /* 44 pixels, for WCAG AAA */
+    min-height: 2.2rem;
+  }
 
   /* The PDF icon is always last, so it moves to the far right */
   & a:last-child {

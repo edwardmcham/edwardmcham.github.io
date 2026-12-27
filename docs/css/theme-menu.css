@@ -28,6 +28,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    min-height: 2.2rem;
     padding: 0.3rem 0.6rem;
     cursor: pointer;
 

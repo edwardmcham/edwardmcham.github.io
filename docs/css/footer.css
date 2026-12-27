@@ -6,6 +6,17 @@
 
 .md-social {
   align-items: center;
+  gap: 0;
+}
+
+.md-social__link {
+  width: 2.2rem; /* 44 pixels, for WCAG AAA */
+  height: 2.2rem;
+}
+
+/* "Previous" and "Next" */
+.md-footer__direction {
+  opacity: 1;
 }
 
 /* Copyright line: darker, so it is easier to read */

@@ -1,4 +1,5 @@
 ---
+title: Edward McHam, Senior Technical Writer
 template: home.html
 icon: lucide/home
 hide: [navigation, toc]

@@ -20,6 +20,11 @@
   }
 }
 
+/* 44 pixels, for WCAG AAA */
+.md-typeset .md-button {
+  min-height: 2.2rem;
+}
+
 /* Site name in the header */
 .md-ellipsis {
   font-weight: 350;

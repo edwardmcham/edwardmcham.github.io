@@ -218,7 +218,6 @@
   }
 
   .social-icons {
-    gap: 0.8em;
     font-size: 0.6rem;
 
     & a:last-child {

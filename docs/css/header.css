@@ -13,7 +13,10 @@
 }
 
 .md-tabs__link {
-  opacity: 0.9;
+  align-items: center;
+  min-height: 2.2rem; /* 44 pixels, for WCAG AAA */
+  margin-top: 0;
+  opacity: 1;
 }
 
 .md-tabs__item--active {
@@ -24,8 +27,26 @@
 .md-search__button {
   --md-default-fg-color: #fff;
   --md-default-fg-color--lighter: rgba(255, 255, 255, 0.25);
-  --md-default-fg-color--lightest: rgba(255, 255, 255, 0.15);
+  --md-default-fg-color--lightest: rgba(0, 0, 0, 0.2);
   --md-default-bg-color--light: rgba(0, 0, 0, 0.25);
+}
+
+/* Make the buttons 44 pixels, for WCAG AAA. The search box gets a clear
+   border, so it can be clicked in more places but looks the same. */
+.md-header__button.md-icon {
+  margin: 0;
+  padding: 0.6rem;
+}
+
+.md-header__button.md-logo {
+  margin: 0.1rem;
+  padding: 0.5rem;
+}
+
+.md-header .md-search__button {
+  box-sizing: content-box;
+  border-block: 0.3rem solid transparent;
+  background-clip: padding-box;
 }
 
 /* Move the theme menu and search box to the right edge. Zensical saves an
