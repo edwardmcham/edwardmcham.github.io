@@ -1,0 +1,167 @@
+/* Resume PDF: fonts and layout. resume_pdf.py fills in the words in [BRACKETS]. */
+
+:root {
+  --blue: #4f81bd;
+  --gray: #808080;
+}
+
+/* Every page: running header at the top, page number at the bottom */
+@page {
+  size: A4;
+  margin: 72pt 71pt 62pt;
+
+  @top-left {
+    content: "[NAME]";
+    width: 46.2pt;
+    margin-bottom: 23pt;
+    padding-bottom: 4pt;
+    border-bottom: 0.5pt solid #4f81bd;
+    color: #808080;
+    font: bold 7pt Consolas, monospace;
+    text-align: left;
+    vertical-align: bottom;
+    white-space: pre;
+  }
+
+  @top-right {
+    content: "   |   [TITLE]   |   [EMAIL]   |   [PHONE]";
+    width: 408pt;
+    margin-bottom: 23pt;
+    padding-bottom: 4pt;
+    border-bottom: 0.5pt solid #4f81bd;
+    color: #808080;
+    font: 7pt Consolas, monospace;
+    text-align: left;
+    vertical-align: bottom;
+    white-space: pre;
+  }
+
+  @bottom-center {
+    content: counter(page);
+    color: #000;
+    font: 8pt Consolas, monospace;
+    padding-top: 8pt;
+    vertical-align: top;
+  }
+}
+
+/* The first page has the big name instead of the running header */
+@page :first {
+  @top-left { content: none; border: 0; }
+  @top-right { content: none; border: 0; }
+}
+
+body {
+  margin: 0;
+  font: 10pt/15.3pt Consolas, monospace;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+p {
+  margin: 0 0 6pt;
+  orphans: 2;
+  text-align: justify;
+  widows: 2;
+}
+
+/* Name and contact line */
+h1 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: 12pt;
+  border-bottom: 0.5pt solid var(--blue);
+  color: var(--blue);
+  font-size: 19pt;
+  font-variant: small-caps;
+  line-height: 24pt;
+  white-space: nowrap;
+}
+
+.title {
+  color: #404040;
+  font-size: 11pt;
+  font-variant: normal;
+}
+
+.contact {
+  display: flex;
+  justify-content: space-between;
+  margin: 4pt 0 14pt;
+  font-size: 9pt;
+}
+
+.portfolio {
+  font-size: 9pt;
+}
+
+/* Section headings: small caps on a gray band */
+h2 {
+  margin: 8pt -1.5pt 9pt;
+  padding: 0 1.5pt;
+  background: #f2f2f2;
+  color: var(--blue);
+  font-size: 16pt;
+  font-variant: small-caps;
+  line-height: 18.7pt;
+  break-after: avoid;
+  print-color-adjust: exact;
+}
+
+/* Job titles, kept with the employer line below them */
+h3 {
+  margin: 12pt 0 1pt;
+  color: var(--blue);
+  font-size: 12pt;
+  font-variant: small-caps;
+  line-height: 15.6pt;
+  break-after: avoid;
+}
+
+h2 + h3 {
+  margin-top: 0;
+}
+
+h3 + p:has(+ ul) {
+  break-after: avoid;
+}
+
+/* Lists: round bullets, then dashes */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  margin: 0 0 5pt;
+  padding-left: 24pt;
+  break-inside: avoid;
+  text-align: justify;
+}
+
+li::before {
+  position: absolute;
+  left: 0;
+  content: "•";
+}
+
+li > ul {
+  margin: 5pt 0 0;
+  padding-left: 12pt;
+}
+
+li li::before {
+  content: "–";
+}
+
+sup {
+  font-size: 7pt;
+  line-height: 0;
+}
