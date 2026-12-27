@@ -1,0 +1,32 @@
+{# Theme menu for emcham.io. Based on Zensical's partials/palette.html. #}
+<form class="md-header__option" data-md-component="palette">
+  {% for option in config.theme.palette %}
+    {% set scheme  = option.scheme  | d("default", true) %}
+    {% set primary = option.primary | d("indigo", true) %}
+    {% set accent  = option.accent  | d("indigo", true) %}
+    <input class="md-option" data-md-color-media="{{ option.media }}" data-md-color-scheme="{{ scheme | replace(' ', '-') }}" data-md-color-primary="{{ primary | replace(' ', '-') }}" data-md-color-accent="{{ accent | replace(' ', '-') }}" aria-label="{{ option.toggle.name }}" type="radio" name="__palette" id="__palette_{{ loop.index0 }}">
+    <span hidden></span>
+  {% endfor %}
+</form>
+<script>
+(function() {
+  // Select the saved theme, or Auto on a first visit, before the menu appears.
+  var saved = __md_get("__palette");
+  var active = document.getElementById("__palette_" + (saved ? saved.index : 0));
+  if (active) active.checked = true;
+})();
+</script>
+<details class="emc-theme">
+  <summary class="md-header__button md-icon" aria-label="Theme" title="Theme">
+    {% for option in config.theme.palette %}
+      <span class="emc-theme__now" data-i="{{ loop.index0 }}">{% include ".icons/" ~ option.toggle.icon ~ ".svg" %}</span>
+    {% endfor %}
+  </summary>
+  <div class="emc-theme__list">
+    {% for option in config.theme.palette %}
+      <label for="__palette_{{ loop.index0 }}" data-i="{{ loop.index0 }}">
+        {% include ".icons/" ~ option.toggle.icon ~ ".svg" %} {{ option.toggle.name }}
+      </label>
+    {% endfor %}
+  </div>
+</details>

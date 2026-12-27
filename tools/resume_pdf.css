@@ -1,0 +1,123 @@
+/* Resume PDF: fonts and layout. */
+
+:root {
+  --blue: #1f497d; /* 7:1 or better, for WCAG AAA */
+}
+
+/* Every page. No running header or page number: an ATS reads them as part of
+   whichever job they land in. */
+@page {
+  size: Letter;
+  margin: 0.65in 0.85in;
+}
+
+body {
+  margin: 0;
+  font: 10pt/14pt Consolas, monospace;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+p {
+  margin: 0 0 6pt;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Name, job title, and contact lines */
+h1 {
+  margin: 0;
+  color: var(--blue);
+  font-size: 19pt;
+  font-variant: small-caps;
+  line-height: 24pt;
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 6pt;
+  border-bottom: 0.5pt solid var(--blue);
+  color: #404040;
+  font-size: 11pt;
+  font-weight: bold;
+}
+
+.contact {
+  margin: 4pt 0 8pt;
+  font-size: 9pt;
+}
+
+/* Section headings: small caps on a gray band */
+h2 {
+  margin: 8pt -1.5pt 9pt;
+  padding: 0 1.5pt;
+  background: #f2f2f2;
+  color: var(--blue);
+  font-size: 16pt;
+  font-variant: small-caps;
+  line-height: 18.7pt;
+  break-after: avoid;
+  print-color-adjust: exact;
+}
+
+/* Job titles, kept with the employer line below them */
+h3 {
+  margin: 9pt 0 1pt;
+  color: var(--blue);
+  font-size: 12pt;
+  font-variant: small-caps;
+  line-height: 15.6pt;
+  break-after: avoid;
+}
+
+h2 + h3 {
+  margin-top: 0;
+}
+
+h3 + p:has(+ ul) {
+  break-after: avoid;
+}
+
+/* Lists: round bullets, then dashes. Don't use "position" here: Chrome would
+   then save every job title on a page before any of the bullets. */
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  margin: 0 0 3pt;
+  padding-left: 24pt;
+  text-indent: -24pt;
+  break-inside: avoid;
+}
+
+li::before {
+  display: inline-block;
+  width: 24pt;
+  content: "•";
+  text-indent: 0;
+}
+
+li > ul {
+  margin: 3pt 0 0;
+  padding-left: 12pt;
+  text-indent: 0;
+}
+
+li > p {
+  display: inline;
+}
+
+li li::before {
+  content: "–";
+}
+
+sup {
+  font-size: 7pt;
+  line-height: 0;
+}

@@ -1,14 +1,54 @@
 ---
+title: Edward McHam, Senior Technical Writer
+template: home.html
 icon: lucide/home
-tags:
-  - Blog
-  - Announcements
+hide: [navigation, toc]
 ---
 
---8<-- "../includes/hero.html"
+<section class="hero-c" aria-label="Introduction">
+  <canvas class="hero-c__sky" aria-hidden="true"></canvas>
+  <div class="hero-c__speed" role="group" aria-label="Animation speed">
+    <button type="button" data-speed="0" aria-pressed="false">Pause</button>
+    <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+    <button type="button" data-speed="1" aria-pressed="false">1×</button>
+    <button type="button" data-speed="2" aria-pressed="true">2×</button>
+  </div>
+  <div class="hero-c__in">
+    <div class="hero-c__me">
+      <div class="hero-c__orbit">
+        <img class="hero-c__boy" src="assets/images/earth-boy-on-moon.webp" alt="Boy on the moon">
+        <span class="hero-c__tint" aria-hidden="true"></span>
+        <span class="hero-c__ring" aria-hidden="true"></span>
+      </div>
+      <h1>EDWARD McHAM</h1>
+      <p class="hero-c__sum">Senior Technical Writer / Documentation Engineer who enjoys using AI to automate and streamline information architecture workflows and enhance user experience.</p>
+      <p class="hero-c__cta">
+        <a class="md-button md-button--primary" href="assets/RESUME_EDWARD_McHAM_Senior_Technical_Writer_Documentation_Engineer.pdf" data-goatcounter-click="resume-pdf">Resume (PDF)</a>
+        <a class="md-button" href="mailto:{{ config.extra.site_author_email }}" data-goatcounter-click="collaborate">Collaborate</a>
+      </p>
+      <div class="hero-c__social">
+        {{ social_icons_html() }}
+      </div>
+    </div>
+    <aside class="hero-c__posts" aria-labelledby="latest-posts">
+      <div class="hero-c__box">
+        <div class="hero-c__head">
+          <h2 id="latest-posts">Latest posts</h2>
+          <a class="m-only" href="blog.md">All posts »</a>
+        </div>
+        {{ recent_posts(3) }}
+      </div>
+      <a class="md-button d-only" href="blog.md">View all posts »</a>
+    </aside>
+  </div>
+</section>
 
-{{ social_icons() }}
-
-## Latest posts
-
-{{ recent_posts() }}
+<section class="cards-c" aria-label="Portfolio">
+  <p class="cards-c__all">
+    <a class="md-button d-only" href="portfolio.md">View full portfolio »</a>
+    <a class="m-only" href="portfolio.md">View full portfolio »</a>
+  </p>
+  <div class="cards-c__grid">
+    {{ portfolio_cards() }}
+  </div>
+</section>

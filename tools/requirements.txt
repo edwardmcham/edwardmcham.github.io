@@ -1,0 +1,2 @@
+# Needed only to build the resume PDF on your PC: pip install -r tools/requirements.txt
+pypdf==7.4.2

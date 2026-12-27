@@ -1,0 +1,69 @@
+/* Theme menu in the header. Markup: overrides/partials/palette.html */
+
+.emc-theme {
+  position: relative;
+
+  & summary {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+}
+
+.emc-theme__list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  min-width: 8rem;
+  padding: 0.2rem 0;
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  box-shadow: var(--md-shadow-z2);
+  color: var(--md-default-fg-color);
+  font-size: 0.7rem;
+
+  & label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.2rem;
+    padding: 0.3rem 0.6rem;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--md-default-fg-color--lightest);
+    }
+  }
+
+  & svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+}
+
+/* The menu button shows one icon: the active theme's */
+.emc-theme__now {
+  display: none;
+}
+
+form:has(#__palette_0:checked) ~ .emc-theme [data-i="0"],
+form:has(#__palette_1:checked) ~ .emc-theme [data-i="1"],
+form:has(#__palette_2:checked) ~ .emc-theme [data-i="2"],
+form:has(#__palette_3:checked) ~ .emc-theme [data-i="3"] {
+  &.emc-theme__now {
+    display: block;
+  }
+
+  /* Check mark on the active theme */
+  &:is(label)::after {
+    content: "\2713";
+    margin-inline-start: auto;
+  }
+}
+
+/* Focus ring on the menu button when you Tab to the theme choices */
+form:has(.md-option:focus-visible) ~ .emc-theme summary {
+  outline: 2px solid currentColor;
+}

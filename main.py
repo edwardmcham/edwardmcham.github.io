@@ -15,6 +15,7 @@ import re
 import glob
 from datetime import datetime, timedelta
 import yaml
+import zensical_ui
 
 # "New post" badge appended after a post title by recent_posts() and
 # all_posts_grouped() when that post's front matter `date` is within
@@ -24,9 +25,9 @@ import yaml
 # HTML dropped into the page, so it bypasses markdown's emoji-shortcode
 # processing and the shortcode text would render literally instead of
 # as an icon. Styled/colored per theme via the .new-badge class in
-# extra.css. Source: Pictogrammers Material Design Icons, "new-box".
+# css/blog.css. Source: Pictogrammers Material Design Icons, "new-box".
 NEW_POST_BADGE = (
-    '<span class="new-badge">'
+    '<span class="new-badge" role="img" aria-label="New">'
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">'
     '<path d="M20,4C21.11,4 22,4.89 22,6V18C22,19.11 21.11,20 20,20H4C2.89,20 2,19.11 2,18V6C2,4.89 2.89,4 4,4H20'
     'M8.5,15V9H7.25V12.5L4.75,9H3.5V15H4.75V11.5L7.3,15H8.5'
@@ -74,6 +75,48 @@ def define_env(env):
 
         return '<span class="social-icons">\n' + "\n".join(parts) + "\n</span>"
 
+    @env.macro
+    def social_icons_html():
+        """
+        Same icon row as social_icons(), returned as finished HTML.
+
+        social_icons() returns Markdown, which Zensical leaves as plain
+        text inside a raw HTML block such as the home page hero. This
+        version reads each icon's SVG from Zensical's own icon folder,
+        so it works anywhere, at any indentation.
+        """
+        extra = env.conf.get("extra", {})
+        icons_dir = os.path.join(os.path.dirname(zensical_ui.__file__), "templates", ".icons")
+
+        parts = []
+        for entry in extra.get("social", []):
+            if "envelope" in entry["icon"]:
+                link = "mailto:" + extra.get("site_author_email", "")
+            else:
+                link = entry["link"]
+
+            with open(os.path.join(icons_dir, entry["icon"] + ".svg"), encoding="utf-8") as f:
+                svg = f.read()
+
+            parts.append(
+                '<a href="{link}" title="{name}" aria-label="{name}">'
+                '<span class="twemoji" aria-hidden="true">{svg}</span></a>'.format(
+                    link=link, name=entry["name"], svg=svg
+                )
+            )
+
+        return '<span class="social-icons">' + "".join(parts) + "</span>"
+
+    @env.macro
+    def icon_svg(name):
+        """
+        Return one of Zensical's own icons as SVG, for use inside raw
+        HTML, for example {{ icon_svg("lucide/hammer") }}.
+        """
+        icons_dir = os.path.join(os.path.dirname(zensical_ui.__file__), "templates", ".icons")
+        with open(os.path.join(icons_dir, name + ".svg"), encoding="utf-8") as f:
+            return '<span class="card-c__icon" aria-hidden="true">' + f.read() + "</span>"
+
     # -----------------------------------------------------------------
     # Icon file cache — used by recent_posts(), post_nav(), and
     # all_posts_grouped() below. Each .svg file only gets read from
@@ -81,6 +124,55 @@ def define_env(env):
     # -----------------------------------------------------------------
     _icon_cache = {}
 
+    # -----------------------------------------------------------------
+    # Portfolio cards — used by docs/index.md. Builds one card for each
+    # entry in data/portfolio.yml, in the same order as the file.
+    #
+    # Required: title, description, and either image, or status + icon.
+    # Optional: links (a list of name + url pairs), and date
+    # (YYYY-MM-DD), which shows a NEW badge for 14 days.
+    #
+    # Zensical's preview doesn't notice edits to the YAML file, so run
+    # start-site.bat after changing it.
+    # -----------------------------------------------------------------
+    @env.macro
+    def portfolio_cards():
+        """Build the home page's cards from data/portfolio.yml."""
+        with open("data/portfolio.yml", encoding="utf-8") as f:
+            cards = yaml.safe_load(f)
+
+        html = []
+        for card in cards:
+            if "image" in card:
+                top = f'<img src="{card["image"]}" alt="" loading="lazy">'
+            else:
+                top = f'<div class="card-c__soon">{icon_svg(card["icon"])}{card["status"]}</div>'
+
+            links = ""
+            for link in card.get("links", []):
+                links += f'<a href="{link["url"]}">{link["name"]}</a>\n'
+            if links:
+                links = f'<p class="card-c__links">{links}</p>'
+
+            badge = ""
+            if "date" in card:
+                card_date = datetime.fromisoformat(str(card["date"]))
+                if _is_new_post(card_date):
+                    badge = NEW_POST_BADGE
+
+            html.append(f"""
+              <article class="card-c">
+                {badge}
+                {top}
+                <div class="card-c__body">
+                  <h2>{card["title"]}</h2>
+                  <p>{card["description"]}</p>
+                  {links}
+                </div>
+              </article>""")
+        return "".join(html)
+
+        
     def _read_icon(name):
         """Read one .svg file from docs/assets/icons/ once, cache it."""
         if name not in _icon_cache:
@@ -250,7 +342,7 @@ def define_env(env):
         Return every post, grouped by "Month Year" (most recent group
         first), each group as a collapsible <details> block, expanded
         by default. Includes Expand All / Collapse All buttons at the
-        top; extra.js wires up their click behavior.
+        top; js/blog-controls.js wires up their click behavior.
 
         Uses _post_url() (absolute paths) rather than recent_posts()'s
         relative paths, since this macro is called from blog.md, which

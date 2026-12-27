@@ -1,0 +1,114 @@
+/* Home page: portfolio cards. Markup: docs/index.md */
+
+.cards-c {
+  box-sizing: border-box;
+  max-width: 61rem;
+  margin: auto;
+  padding: 1.6rem 1.2rem 2.4rem;
+}
+
+.md-typeset .cards-c__all {
+  margin: 0 0 0.8rem;
+  text-align: end;
+
+  .md-button {
+    border: 1px solid transparent; /* holds the space, so nothing shifts */
+    color: var(--md-default-fg-color);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--emc-button-hover, var(--md-typeset-a-color));
+      color: var(--md-default-fg-color);
+      opacity: 1;
+    }
+  }
+}
+
+.cards-c__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.card-c {
+  position: relative; /* lets the NEW badge sit in the corner */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+  background: var(--md-default-fg-color--lightest);
+
+  & img,
+  .card-c__soon {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  & img {
+    border-radius: 0.55rem 0.55rem 0 0; /* rounds the top corners to match the card */
+  }
+
+  .card-c__soon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-bottom: 1px dashed var(--md-default-fg-color--light);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .card-c__icon svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: var(--md-typeset-a-color);
+    stroke-width: 1.5;
+  }
+
+  .new-badge {
+    position: absolute;
+    top: -0.9rem;
+    left: -0.8rem;
+    
+    & svg {
+      display: block;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: linear-gradient(var(--md-default-bg-color) 0 0) center / 75% 50% no-repeat; /* fills the letters */
+    }
+  }
+
+  .card-c__body {
+    padding: 0.8rem 1rem 1rem;
+  }
+
+  .card-c__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    font-weight: 600;
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.2rem;
+    }
+  }
+
+  .md-typeset & h2 {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .md-typeset & p {
+    margin: 0 0 0.6rem;
+    font-size: 0.7rem;
+  }
+}
