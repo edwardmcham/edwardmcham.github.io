@@ -213,15 +213,16 @@
     opacity: 0.85;
   }
 
-  /* PDF icon in the Resume button */
-  .hero-c__pdf svg {
+  /* Printer icon in the Resume button */
+  .hero-c__print svg {
     width: 1.2em;
     height: 1.2em;
     margin-right: 0.2em;
     vertical-align: -0.2em;
-    fill: currentColor;
+    fill: none;
+    stroke: currentColor;
   }
-  
+      
   .external-link-icon {
     display: none;
   }
