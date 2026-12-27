@@ -38,8 +38,8 @@
     {% elif "file-pdf" in social.icon %}
       {% set href = social.link | url %}
     {% endif %}
-    <a href="{{ href }}" target="_blank" rel="{{ rel }}" title="{{ title | e }}" class="md-social__link">
-      {% include ".icons/" ~ social.icon ~ ".svg" %}
+    <a href="{{ href }}" target="_blank" rel="{{ rel }}" title="{{ title | e }}" class="md-social__link" data-goatcounter-click="{{ social.count }}">
+    {% include ".icons/" ~ social.icon ~ ".svg" %}
     </a>
   {% endfor %}
 </div>
