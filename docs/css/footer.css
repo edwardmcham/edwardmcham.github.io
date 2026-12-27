@@ -1,0 +1,41 @@
+/* Footer: certification badge, its pop-up caption and the social icons. */
+
+.md-badge {
+  max-height: 75px;
+}
+
+.md-social {
+  align-items: center;
+  gap: 0;
+}
+
+.md-social__link {
+  width: 2.2rem; /* 44 pixels, for WCAG AAA */
+  height: 2.2rem;
+}
+
+/* "Previous" and "Next" */
+.md-footer__direction {
+  opacity: 1;
+}
+
+/* Copyright line: darker, so it is easier to read */
+.md-copyright {
+  color: var(--md-footer-fg-color--light);
+}
+
+/* Caption links in the GLightbox pop-up use the site's link color */
+.gslide-description a,
+.glightbox-mobile .glightbox-container .gslide-desc a {
+  color: var(--md-typeset-a-color, var(--md-primary-fg-color));
+
+  &:hover {
+    color: var(--md-accent-fg-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .glightbox-mobile .glightbox-container .gslide-title {
+    font-size: 1rem;
+  }
+}

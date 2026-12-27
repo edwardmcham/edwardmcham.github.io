@@ -1,0 +1,339 @@
+/* Home page hero: portrait, intro, latest posts and speed control.
+   Markup: docs/index.md   Motion: js/home-hero.js */
+
+/* --- Colors, one set per theme (the first is Light) ---------------------- */
+.hero-c {
+  --hero-sky-top: #1c1f26;
+  --hero-sky-bottom: #0c0d11;
+  --hero-accent: #d6d8de;
+  --hero-accent-ink: #14161d; /* text on top of the accent color */
+  --hero-fill: var(--hero-accent); /* solid buttons */
+  --hero-fill-ink: var(--hero-accent-ink);
+  --hero-glow-1: rgba(200, 205, 215, 0.22);
+  --hero-glow-2: rgba(170, 176, 190, 0.16);
+  --hero-ring: rgba(214, 216, 222, 0.55);
+  --hero-line: #b8bcc6; /* lines between stars */
+  --hero-moon: #a0a0a4;
+  --hero-moon-opacity: 1;
+  --hero-text: #ececec;
+  --hero-text-soft: #b0b2b9;
+  --hero-border: rgba(255, 255, 255, 0.14);
+
+  /* Auto: blue-gray, on light and dark devices */
+  :root:has(#__palette_0:checked) & {
+    --hero-sky-top: #1a1e2a;
+    --hero-sky-bottom: #0b0d13;
+    --hero-accent: #a9b8d4;
+    --hero-accent-ink: #14161d;
+    --hero-fill: var(--hero-accent);
+    --hero-fill-ink: var(--hero-accent-ink);
+    --hero-glow-1: rgba(110, 132, 178, 0.32);
+    --hero-glow-2: rgba(90, 108, 148, 0.22);
+    --hero-ring: rgba(169, 184, 212, 0.55);
+    --hero-line: #8fa0bf;
+    --hero-moon: #4a5468;
+    --hero-moon-opacity: 0.8;
+  }
+
+  [data-md-color-primary="emc-sepia"] & {
+    --hero-sky-top: #2b2218;
+    --hero-sky-bottom: #110d08;
+    --hero-accent: #e3a35f;
+    --hero-accent-ink: #1a120b;
+    --hero-glow-1: rgba(227, 163, 95, 0.34);
+    --hero-glow-2: rgba(200, 120, 70, 0.24);
+    --hero-ring: rgba(227, 163, 95, 0.6);
+    --hero-line: #e3a35f;
+    --hero-moon: #b08a5e;
+    --hero-moon-opacity: 0.85;
+  }
+
+  [data-md-color-primary="emc-dark"] & {
+    --hero-sky-top: #1c1f2b;
+    --hero-sky-bottom: #0e1016;
+    --hero-accent: #dd7a94;
+    --hero-fill: #7b1e3a; /* maroon */
+    --hero-fill-ink: #fff;
+    --hero-glow-1: rgba(158, 42, 82, 0.4);
+    --hero-glow-2: rgba(158, 42, 82, 0.28);
+    --hero-ring: rgba(221, 122, 148, 0.6);
+    --hero-line: #dd7a94;
+    --hero-moon-opacity: 0;
+  }
+}
+
+/* --- Layout -------------------------------------------------------------- */
+.hero-c {
+  /* Zensical's own variables, reset for a dark background */
+  --md-default-fg-color: var(--hero-text);
+  --md-default-fg-color--light: var(--hero-text-soft);
+  --md-typeset-a-color: var(--hero-accent);
+  --md-accent-fg-color: #fff;
+  --md-primary-fg-color: var(--hero-accent);
+  --md-primary-bg-color: var(--hero-accent-ink);
+
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(38% 46% at 24% 38%, var(--hero-glow-1), transparent 70%),
+    radial-gradient(32% 40% at 78% 62%, var(--hero-glow-2), transparent 70%),
+    radial-gradient(ellipse at 30% 40%, var(--hero-sky-top), var(--hero-sky-bottom) 70%);
+  color: var(--hero-text);
+}
+
+.hero-c__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-c__in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: 2.4rem;
+  align-items: end;
+  box-sizing: border-box;
+  max-width: 61rem;
+  margin: auto;
+  padding: 3.2rem 1.2rem 2.6rem;
+}
+
+/* --- Portrait, moon tint and ring ---------------------------------------- */
+.hero-c__orbit {
+  position: relative;
+  width: 10rem;
+  margin: 0.8rem;
+  aspect-ratio: 1;
+}
+
+.md-typeset .hero-c__boy {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 1.1rem var(--hero-ring));
+}
+
+.hero-c__tint {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-moon);
+  opacity: var(--hero-moon-opacity);
+  mask: url("../assets/images/hero/moon-mask.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+.hero-c__ring {
+  position: absolute;
+  inset: -0.8rem;
+  border: 1px dashed var(--hero-ring);
+  border-radius: 50%;
+  animation: hero-spin calc(48s / var(--hero-speed, 1)) linear infinite;
+
+  /* The small moon that rides on the ring */
+  &::after {
+    content: "";
+    position: absolute;
+    top: -0.2rem;
+    left: calc(50% - 0.2rem);
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--hero-accent);
+  }
+
+  .is-paused & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Intro: name, summary, buttons and contact icons --------------------- */
+.md-typeset .hero-c {
+  & h1 {
+    margin: 0.8rem 0 0.4rem;
+    color: #fff;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .hero-c__sum {
+    max-width: 31rem;
+    margin: 0 0 1rem;
+    color: var(--hero-text-soft);
+    font-size: 0.9rem;
+  }
+
+  .hero-c__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+  }
+
+  .md-button {
+    border: 2px solid var(--hero-accent);
+    background: transparent;
+    color: var(--hero-accent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--hero-accent) 20%, transparent);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  .md-button--primary,
+  .md-button--primary:hover {
+    background: var(--hero-fill);
+    color: var(--hero-fill-ink);
+  }
+
+  .md-button--primary:not(:hover) {
+    border-color: var(--hero-fill);
+  }
+  
+  .md-button--primary:hover {
+    opacity: 0.85;
+  }
+
+  .external-link-icon {
+    display: none;
+  }
+
+  .social-icons {
+    font-size: 0.6rem;
+
+    & a:last-child {
+      margin-left: 0;
+      color: var(--hero-accent);
+    }
+  }
+}
+
+/* --- Latest posts box ---------------------------------------------------- */
+.hero-c__posts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  & > .md-button {
+    align-self: flex-end;
+  }
+}
+
+.hero-c__box {
+  padding: 0.9rem 1.1rem 0.3rem;
+  border: 1px solid var(--hero-border);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.hero-c__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--hero-accent);
+}
+
+.md-typeset .hero-c {
+  & h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .recent-posts {
+    margin: 0;
+    list-style: none;
+
+    & li {
+      margin: 0;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--hero-border);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  .post-date {
+    color: var(--hero-text);
+    opacity: 0.8;
+  }
+
+  .post-icon,
+  .post-excerpt,
+  .recent-posts-more {
+    display: none;
+  }
+}
+
+/* --- Speed control ------------------------------------------------------- */
+.hero-c__speed {
+  position: absolute;
+  top: 0.7rem;
+  inset-inline-end: 0.8rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.15rem;
+  border: 1px solid var(--hero-ring);
+  border-radius: 1.1rem;
+  background: rgba(20, 22, 29, 0.85);
+
+  /* Line up with the right edge of .hero-c__in */
+  @media (min-width: 720px) {
+    inset-inline-end: max(1.2rem, calc(50% - 29.3rem));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+
+  & button {
+    min-width: 2.2rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 1rem;
+    color: var(--hero-text);
+    font-size: 0.62rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 125ms;
+
+    &:not([aria-pressed="true"]):hover {
+      background: color-mix(in srgb, var(--hero-accent) 20%, transparent);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--hero-fill);
+      color: var(--hero-fill-ink);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 1px;
+    }
+  }
+}

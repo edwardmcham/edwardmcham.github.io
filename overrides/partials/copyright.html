@@ -1,12 +1,13 @@
 <div class="md-copyright">
-  <a href="{{ 'assets/images/emcham_tw_cert.png' | url }}" class="glightbox" data-title="Certified Technical Writer"
+  <a href="{{ 'assets/images/emcham_tw_cert.webp' | url }}" class="glightbox" data-title="Certified Technical Writer"
     data-description="<a href='https://technicalwriterhq.com/wp-content/uploads/2026/06/Edward-McHam.pdf' target='_blank' rel='noopener'>Technical Writer HQ »</a><br />June 2026">
-      <img src="{{ 'assets/images/emcham_tw_cert.png' | url }}" alt="Certified Technical Writer" class="md-badge">
+      <img src="{{ 'assets/images/emcham_tw_cert.webp' | url }}" alt="Certified Technical Writer" class="md-badge">
   </a>
 </div>
 <div class="md-copyright">
   &copy; <span id="copyright-year"></span> <a href="mailto:{{ config.extra.site_author_email }}">{{ config.site_author }}</a>. All rights reserved.<br />
-{% if config.extra.generator != false %}
-  Made with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical</a>.
-{% endif %}
+  No reuse, copying, or distribution without written consent.<br />
+  {% if config.extra.generator != false %}
+      Made with <a href="https://zensical.org/" target="_blank" rel="noopener">Zensical v{{ generator | replace("zensical-", "") }}</a>.
+  {% endif %}
 </div>

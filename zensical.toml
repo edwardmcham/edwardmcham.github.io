@@ -20,13 +20,27 @@ nav = [
     { "Blog" = "blog.md" },
 ]
 
+# Load order matters: later files can override earlier ones.
 extra_css = [
-    "stylesheets/glightbox.min.css",
-    "stylesheets/extra.css",
+    "css/glightbox.min.css",
+    "css/themes.css",
+    "css/base.css",
+    "css/icons.css",
+    "css/header.css",
+    "css/footer.css",
+    "css/theme-menu.css",
+    "css/back-to-top.css",
+    "css/blog.css",
+    "css/home.css",
+    "css/home-hero.css",
+    "css/home-cards.css",
+    "css/home-responsive.css",
 ]
+
+# main.js is a module that imports the other files in docs/js.
 extra_javascript = [
-    "javascripts/glightbox.min.js",
-    "javascripts/extra.js",
+    "js/glightbox.min.js",
+    { path = "js/main.js", type = "module" },
 ]
 
 [project.theme]
@@ -41,29 +55,39 @@ features = [
 favicon = "assets/images/favicon.png"
 custom_dir = "overrides"   # -> overrides/partials/social.html
 
+[project.theme.icon]
+top = "lucide/arrow-up"
+
 [project.theme.font]
 text = "Montserrat"
 code = "JetBrains Mono"
 
-# Palette toggle for automatic mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 0 Auto: follows the device
 media = "(prefers-color-scheme)"
+primary = "emc-auto"
 toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
+toggle.name = "Auto"
 
-# Palette toggle for light mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 1 Light
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "emc-light"
 toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
+toggle.name = "Light"
 
-# Palette toggle for dark mode
-[[project.theme.palette]]
+[[project.theme.palette]]          # 2 Sepia
+media = "(prefers-color-scheme: light)"
+scheme = "sepia"
+primary = "emc-sepia"
+toggle.icon = "lucide/book-open"
+toggle.name = "Sepia"
+
+[[project.theme.palette]]          # 3 Dark
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "emc-dark"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to system preference"
+toggle.name = "Dark"
 
 # -----------------------------------------------------------------------
 # site_author_email declared before the social array that depends on it,
@@ -134,7 +158,6 @@ name = "Download PDF resume »"
 # SuperFences uses internally to perform syntax highlighting on code
 # blocks, even though no highlighting options are being customized here.
 [project.markdown_extensions.pymdownx.highlight]
-anchor_linenums = true
 
 # Enables --8<-- "file" includes (used by index.md for the hero block).
 [project.markdown_extensions.pymdownx.snippets]
@@ -166,3 +189,15 @@ height = "auto"
 # site-wide, not just on pages that opt in individually.
 [project.markdown_extensions.zensical.extensions.macros]
 render_by_default = true
+
+[project.plugins.minify]
+minify_html = true
+minify_css = true
+minify_js = true
+css_files = ["css/*.css"]
+js_files = ["js/*.js"]
+minify_inline_css = true
+minify_inline_js = true
+
+[project.plugins.privacy]
+assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"]

@@ -1,4 +1,5 @@
 ---
+title: Edward McHam Resume
 icon: lucide/file-user
 tags:
   - Technical Writing
@@ -20,20 +21,20 @@ tags:
 
 Senior Technical Writer / Documentation Engineer who enjoys using AI to automate and streamline information architecture workflows and enhance user experience. Clients include IT administrators, compliance teams, medical staff, and multilingual audiences.
 
-Former DoD Secret clearance (2002-2009); available for re-investigation.
+Former DoD Secret clearance (2002–2009); available for re-investigation.
 
-## Skills / Tools
+## Skills
 
-AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, DITA, Drupal, FrameMaker, GitHub, HTML/CSS/SASS/LESS/JS, i18n, Information Architecture, Jira, JSON, l10n, Markdown, MkDocs, Oxygen XML, Postman, SharePoint, Swagger, UI/UX/Web Design, VBA, Visio, VS Code, WordPress, YAML
+AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal, FrameMaker, Git, HTML, Information Architecture, internationalization (i18n), Jira, JavaScript, JSON, Less, localization (l10n), Markdown, MkDocs, Oxygen XML, Postman, Sass, SharePoint, Swagger, UI/UX, VBA, Visio, VS Code, WordPress, YAML
 
-## Experience
+## Work Experience
 
 ### Technical Writer
 
 *SteelCloud LLC* | *Ashburn, VA* | *Feb 2023 – Present*
 
 - Using FrameMaker to single-source user, installation, and quick reference guides for ConfigOS MPO, which automates DISA STIG/CIS endpoint compliance for IT security administrators.
-- Overseeing conversion from PDF documentation to [Zensical](https://zensical.org/), providing the following content benefits:
+- Overseeing conversion from PDF documentation to [Zensical](https://zensical.org/), providing the following benefits:
 
     - Fast and searchable
     - Mobile and printer-friendly
@@ -41,7 +42,7 @@ AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, DITA, Drupal, Fra
     - Easily peer-reviewed and version-controlled via GitHub
 
 - Used ChatGPT to build a Word VBA macro that hyperlinks hundreds of index entries within 5 minutes with 100% accuracy.
-- Collaborated in Agile sprints with Dev/QA teams to define documentation scope, workflows, and requirements, and ensure accuracy.
+- Collaborated in Agile sprints with Dev/QA teams to define documentation scope, workflows, and requirements, as well as ensure accuracy.
 - Used Azure VMs, Balsamiq Wireframes, Confluence, and Jira to document new features and propose UX enhancements.
 
 ### Contract Technical Writer
@@ -65,8 +66,6 @@ AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, DITA, Drupal, Fra
 - Managed WordPress sites for 60+ software and font products, supporting global users with localized content.
 - Created and documented a library of custom shortcodes that generate complex HTML/CSS blocks across the 60+ WordPress sites.
 
-**Example:** [CSS for Arabic calligraphy](https://emcham.io/wp-css-arabic/)
-
 ### Web Developer
 
 *Dell Computer Corporation* | *Round Rock, TX* | *2011 – 2013*
@@ -75,7 +74,7 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
 ### Contract SharePoint Developer
 
-*USAA* | *San Antonio, TX* | *2009 - 2011*
+*USAA* | *San Antonio, TX* | *2009 – 2011*
 
 - Used HTML, CSS, and jQuery to build SharePoint 2010 themes.
 - Collaborated with teammates to convert a Web 2.0 layout into a SharePoint 2010 intranet site with article layout pages.
@@ -90,7 +89,7 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
 ### Web Site & Content Coordinator
 
-*Heartland National TB Center* | *San Antonio, TX* | *2005 - 2008*
+*Heartland National TB Center* | *San Antonio, TX* | *2005 – 2008*
 
 - Built original website with course schedule, online registration, and searchable library of TB-related content.
 - Used SQL Server and Access VBA forms to update course offerings, collect online registrations, and generate Word/Excel reports for the CDC and Texas Department of State Health Services (DSHS).
@@ -100,12 +99,12 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
 *GEO-CENTERS (now SAIC)* | *Newton, MA* | *2002 – 2005*
 
-- Wrote documentation for the Emergency Management System (EMS<sup>e</sup>), a web application supporting incident response operations.
+- Wrote documentation for the Emergency Management System (EMSe), a web application supporting incident response operations.
 - Developed single-sourcing workflow: 5 HTML/PDF deliverables from one FrameMaker file, eliminating duplicate work and ensuring 100% accuracy.
 
 ### Desktop Publisher
 
-*DynCorp (Stewart & Stevenson)* | *Sealy, TX* | *1993 - 1995*
+*DynCorp (Stewart & Stevenson)* | *Sealy, TX* | *1993 – 1995*
 
 - Used WordPerfect 5.1 (DOS) and MIL-STD-38784 to maintain technical manuals for M1078/M1083 Tactical Vehicle Systems.
 - Used Excel to create layout, grammar, and illustration checklists that significantly reduced government client feedback.
@@ -113,22 +112,24 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
     - Ensuring illustrations stayed current.
     - Reducing the average master document file size by 98%.
-    - Eliminating PC crashes and file corruption due to RAM limits.
+    - Eliminating frequent PC crashes and file corruption due to RAM limits.
 
-## Education / Certifications / Memberships
+## Education
+
+### Bachelor of Science, Computer Information Systems
+
+East Texas Baptist University | *Marshall, TX*
+
+## Certifications and Memberships
 
 ### Technical Writer Certification
 
-[Technical Writer HQ](https://technicalwriterhq.com/wp-content/uploads/2026/06/Edward-McHam.pdf) | _June 2026_
+[Technical Writer HQ](https://technicalwriterhq.com/wp-content/uploads/2026/06/Edward-McHam.pdf) | *June 2026*
+
+### API Documentation
+
+University of Washington (online) | *December 2025*
 
 ### ATD TechComm SIG
 
 [Florida Suncoast Chapter](https://atdsuncoast.org/techcomm/)
-
-### API Documentation
-
-University of Washington (online) | _December 2025_
-
-### B.Sc., Computer Information Systems
-
-East Texas Baptist University | _Marshall, TX_
