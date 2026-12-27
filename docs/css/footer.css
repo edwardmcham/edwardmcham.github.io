@@ -8,6 +8,11 @@
   align-items: center;
 }
 
+/* Copyright line: darker, so it is easier to read */
+.md-copyright {
+  color: var(--md-footer-fg-color--light);
+}
+
 /* Caption links in the GLightbox pop-up use the site's link color */
 .gslide-description a,
 .glightbox-mobile .glightbox-container .gslide-desc a {
