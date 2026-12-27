@@ -1,4 +1,5 @@
 ---
+title: Edward McHam Resume
 icon: lucide/file-user
 tags:
   - Technical Writing
@@ -22,11 +23,11 @@ Senior Technical Writer / Documentation Engineer who enjoys using AI to automate
 
 Former DoD Secret clearance (2002–2009); available for re-investigation.
 
-## Skills / Tools
+## Skills
 
-AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal, FrameMaker, Git, HTML, Information Architecture, i18n, Jira, JS, JSON, LESS, l10n, Markdown, MkDocs, Oxygen XML, Postman, SASS, SharePoint, Swagger, UI/UX, VBA, Visio, VS Code, WordPress, YAML
+AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal, FrameMaker, Git, HTML, Information Architecture, internationalization (i18n), Jira, JavaScript, JSON, Less, localization (l10n), Markdown, MkDocs, Oxygen XML, Postman, Sass, SharePoint, Swagger, UI/UX, VBA, Visio, VS Code, WordPress, YAML
 
-## Experience
+## Work Experience
 
 ### Technical Writer
 
@@ -98,7 +99,7 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
 *GEO-CENTERS (now SAIC)* | *Newton, MA* | *2002 – 2005*
 
-- Wrote documentation for the Emergency Management System (EMS<sup>e</sup>), a web application supporting incident response operations.
+- Wrote documentation for the Emergency Management System (EMSe), a web application supporting incident response operations.
 - Developed single-sourcing workflow: 5 HTML/PDF deliverables from one FrameMaker file, eliminating duplicate work and ensuring 100% accuracy.
 
 ### Desktop Publisher
@@ -113,11 +114,13 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
     - Reducing the average master document file size by 98%.
     - Eliminating frequent PC crashes and file corruption due to RAM limits.
 
-## Education / Certifications / Memberships
+## Education
 
-### B. Sc., Computer Information Systems
+### Bachelor of Science, Computer Information Systems
 
 East Texas Baptist University | *Marshall, TX*
+
+## Certifications and Memberships
 
 ### Technical Writer Certification
 

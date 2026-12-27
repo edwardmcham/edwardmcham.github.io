@@ -68,11 +68,11 @@ def read_resume():
 def build_html():
     """Return the whole resume as one HTML page."""
     name, title, town, body = read_resume()
+    content = markdown.markdown(body).replace("<li>\n<p>", "<li><p>")  # no gap after the bullet
     contact = {key: escape(value) for key, value in read_contact().items()}
     linkedin = contact["linkedin"].replace("https://www.", "")
+    portfolio = contact["site"].replace("https://", "")
     styles = STYLES.read_text(encoding="utf-8")
-    for key, value in {"NAME": name, "TITLE": title, "EMAIL": contact["email"], "PHONE": contact["phone"]}.items():
-        styles = styles.replace(f"[{key}]", value)
     return f"""<!doctype html>
 <html lang="en">
   <head>
@@ -82,17 +82,14 @@ def build_html():
   </head>
   <body>
     <header>
-      <h1>{name} <span class="bar">|</span> <span class="title">{title}</span></h1>
+      <h1>{name}</h1>
+      <p class="title">{title}</p>
       <p class="contact">
-        <a href="mailto:{contact["email"]}">{contact["email"]}</a>
-        <span>|</span> <span>{town}</span>
-        <span>|</span> <span>{contact["phone"]}</span>
-        <span>|</span> <a href="{contact["linkedin"]}">{linkedin}</a>
+        {contact["phone"]} | <a href="mailto:{contact["email"]}">{contact["email"]}</a> | {town}<br>
+        <a href="{contact["linkedin"]}">{linkedin}</a> | <a href="{contact["site"]}">{portfolio}</a>
       </p>
     </header>
-    <h2>Portfolio</h2>
-    <p class="portfolio"><a href="{contact["site"]}">{contact["site"]}</a></p>
-    {markdown.markdown(body)}
+    {content}
   </body>
 </html>
 """

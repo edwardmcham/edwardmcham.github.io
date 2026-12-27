@@ -1,59 +1,19 @@
-/* Resume PDF: fonts and layout. resume_pdf.py fills in the words in [BRACKETS]. */
+/* Resume PDF: fonts and layout. */
 
 :root {
-  --blue: #4f81bd;
-  --gray: #808080;
+  --blue: #1f497d; /* 7:1 or better, for WCAG AAA */
 }
 
-/* Every page: running header at the top, page number at the bottom */
+/* Every page. No running header or page number: an ATS reads them as part of
+   whichever job they land in. */
 @page {
-  size: A4;
-  margin: 72pt 71pt 62pt;
-
-  @top-left {
-    content: "[NAME]";
-    width: 46.2pt;
-    margin-bottom: 23pt;
-    padding-bottom: 4pt;
-    border-bottom: 0.5pt solid #4f81bd;
-    color: #808080;
-    font: bold 7pt Consolas, monospace;
-    text-align: left;
-    vertical-align: bottom;
-    white-space: pre;
-  }
-
-  @top-right {
-    content: "   |   [TITLE]   |   [EMAIL]   |   [PHONE]";
-    width: 408pt;
-    margin-bottom: 23pt;
-    padding-bottom: 4pt;
-    border-bottom: 0.5pt solid #4f81bd;
-    color: #808080;
-    font: 7pt Consolas, monospace;
-    text-align: left;
-    vertical-align: bottom;
-    white-space: pre;
-  }
-
-  @bottom-center {
-    content: counter(page);
-    color: #000;
-    font: 8pt Consolas, monospace;
-    padding-top: 8pt;
-    vertical-align: top;
-  }
-}
-
-/* The first page has the big name instead of the running header */
-@page :first {
-  @top-left { content: none; border: 0; }
-  @top-right { content: none; border: 0; }
+  size: Letter;
+  margin: 0.65in 0.85in;
 }
 
 body {
   margin: 0;
-  font: 10pt/15.3pt Consolas, monospace;
+  font: 10pt/14pt Consolas, monospace;
 }
 
 a {
@@ -64,39 +24,29 @@ a {
 p {
   margin: 0 0 6pt;
   orphans: 2;
-  text-align: justify;
   widows: 2;
 }
 
-/* Name and contact line */
+/* Name, job title, and contact lines */
 h1 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   margin: 0;
-  padding-bottom: 12pt;
-  border-bottom: 0.5pt solid var(--blue);
   color: var(--blue);
   font-size: 19pt;
   font-variant: small-caps;
   line-height: 24pt;
-  white-space: nowrap;
 }
 
 .title {
+  margin: 0;
+  padding-bottom: 6pt;
+  border-bottom: 0.5pt solid var(--blue);
   color: #404040;
   font-size: 11pt;
-  font-variant: normal;
+  font-weight: bold;
 }
 
 .contact {
-  display: flex;
-  justify-content: space-between;
-  margin: 4pt 0 14pt;
-  font-size: 9pt;
-}
-
-.portfolio {
+  margin: 4pt 0 8pt;
   font-size: 9pt;
 }
 
@@ -115,7 +65,7 @@ h2 {
 
 /* Job titles, kept with the employer line below them */
 h3 {
-  margin: 12pt 0 1pt;
+  margin: 9pt 0 1pt;
   color: var(--blue);
   font-size: 12pt;
   font-variant: small-caps;
@@ -131,7 +81,8 @@ h3 + p:has(+ ul) {
   break-after: avoid;
 }
 
-/* Lists: round bullets, then dashes */
+/* Lists: round bullets, then dashes. Don't use "position" here: Chrome would
+   then save every job title on a page before any of the bullets. */
 ul {
   margin: 0;
   padding: 0;
@@ -139,22 +90,27 @@ ul {
 }
 
 li {
-  position: relative;
-  margin: 0 0 5pt;
+  margin: 0 0 3pt;
   padding-left: 24pt;
+  text-indent: -24pt;
   break-inside: avoid;
-  text-align: justify;
 }
 
 li::before {
-  position: absolute;
-  left: 0;
+  display: inline-block;
+  width: 24pt;
   content: "•";
+  text-indent: 0;
 }
 
 li > ul {
-  margin: 5pt 0 0;
+  margin: 3pt 0 0;
   padding-left: 12pt;
+  text-indent: 0;
+}
+
+li > p {
+  display: inline;
 }
 
 li li::before {

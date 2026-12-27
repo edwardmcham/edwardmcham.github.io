@@ -8,6 +8,8 @@ const OTHER_SITE_PATH = "/ChessSmackdown/"; // same host, but a separate site
 
 export function initExternalLinks() {
   document.querySelectorAll(LINKS).forEach((link) => {
+    if (!link.protocol.startsWith("http")) return; // skip email and phone links
+
     const isPdf = link.href.endsWith(".pdf");
     const isExternal = link.hostname !== window.location.hostname || link.pathname.startsWith(OTHER_SITE_PATH);
 

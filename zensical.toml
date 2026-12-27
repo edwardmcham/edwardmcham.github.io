@@ -158,7 +158,6 @@ name = "Download PDF resume »"
 # SuperFences uses internally to perform syntax highlighting on code
 # blocks, even though no highlighting options are being customized here.
 [project.markdown_extensions.pymdownx.highlight]
-anchor_linenums = true
 
 # Enables --8<-- "file" includes (used by index.md for the hero block).
 [project.markdown_extensions.pymdownx.snippets]
