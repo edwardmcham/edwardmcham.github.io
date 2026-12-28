@@ -28,8 +28,8 @@ graph TD
     A --> C[main.py: social_icons<br/>inline row, home + resume]
     B --> D[Rendered footer]
     C --> E[Rendered inline row]
-    click D "https://edwardmcham.github.io/" "View footer live" _blank
-    click E "https://edwardmcham.github.io/resume/" "View resume page live" _blank
+    click D "https://emcham.io/" "View footer live" _blank
+    click E "https://emcham.io/resume/" "View resume page live" _blank
 ```
 
 ## Code changes, by file
@@ -64,7 +64,7 @@ def define_env(env):
 
 The home page and resume page both show an identical, correctly-ordered icon row, matching the footer exactly. Changing my email address now means editing exactly one setting, anywhere on the site.
 
-See it live: [edwardmcham.github.io](https://edwardmcham.github.io/) and [/resume/](https://edwardmcham.github.io/resume/) — same row, same source.
+See it live: [emcham.io](https://emcham.io/) and [/resume/](https://emcham.io/resume/) — same row, same source.
 
 **GitHub Actions run:** [github.com/edwardmcham/edwardmcham.github.io/actions/runs/28714707973](https://github.com/edwardmcham/edwardmcham.github.io/actions/runs/28714707973)
 

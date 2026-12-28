@@ -26,7 +26,7 @@ The project covered:
 
 - Importing a Word draft as the source
 - Organizing topics and building a table of contents
-- Building [HTML5](https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm) and [PDF](https://edwardmcham.github.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf) targets from one source
+- Building [HTML5](https://emcham.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm) and [PDF](https://emcham.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf) targets from one source
 - Publishing the HTML5 output to [GitHub Pages](https://github.com/edwardmcham/ChessSmackdown)
 
 One source, two outputs, no retyping. That's the single-sourcing pitch, and building it once made it concrete.
