@@ -214,3 +214,4 @@ assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"]
 post_url_format = "{date}/{file}"
 post_url_date_format = "yyyy/MM/dd"
 archive = false
+pagination = false

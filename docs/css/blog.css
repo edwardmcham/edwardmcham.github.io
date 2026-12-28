@@ -258,3 +258,135 @@
     }
   }
 }
+
+/* Year headings between posts */
+.post-year {
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.1rem solid var(--md-typeset-a-color);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Where each month link lands */
+.post-month {
+  display: block;
+  scroll-margin-top: 4rem; /* clears the header */
+}
+
+/* Month links: a dropdown above the posts, or beside them on wide screens */
+.post-months {
+  margin-bottom: 1.6rem;
+  font-size: 0.7rem;
+
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & summary,
+  & a {
+    display: flex;
+    align-items: center;
+    min-height: 2.2rem; /* 44 pixels */
+    color: var(--md-typeset-a-color);
+  }
+
+  & summary {
+    justify-content: space-between;
+    padding: 0 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    /* Arrow */
+    &::after {
+      width: 0.4rem;
+      height: 0.4rem;
+      border: solid currentColor;
+      border-width: 0 0.1rem 0.1rem 0;
+      transform: translateY(-25%) rotate(45deg);
+      content: "";
+    }
+  }
+
+  & [open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  /* The menu's own button, and the month buttons */
+  & > details > summary,
+  & a {
+    border: 0.05rem solid var(--md-typeset-a-color);
+    border-radius: 0.3rem;
+    background-color: var(--md-default-bg-color);
+  }
+
+  & a {
+    justify-content: center;
+  }
+
+  & a:hover {
+    background-color: var(--md-typeset-a-color);
+    color: var(--md-default-bg-color);
+  }
+
+  /* Months in a year */
+  & ul ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.8rem, 1fr));
+    gap: 0.4rem;
+    padding: 0.2rem 0 0.6rem;
+  }
+
+  /* Open menu on phones: a tinted box shows where it ends */
+  .post-months__narrow[open] {
+    padding: 0.6rem;
+    border-radius: 0.3rem;
+    background-color: color-mix(in srgb, var(--md-typeset-a-color) 15%, transparent);
+
+    /* Page background, so the year names keep their contrast */
+    & li summary {
+      margin-top: 0.4rem;
+      border-radius: 0.3rem;
+      background-color: var(--md-default-bg-color);
+    }
+
+    /* Phones: three rows of four large buttons. Tablets: two rows of six */
+    & ul ul {
+      grid-template-columns: repeat(4, 1fr);
+      padding-top: 0.4rem;
+
+      @media (min-width: 600px) {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    & a {
+      min-height: 2.4rem; /* 48 pixels */
+    }
+  }
+
+  .post-months__wide {
+    display: none;
+  }
+
+  @media (min-width: 76.25em) {
+    position: sticky;
+    top: 4.2rem;
+    z-index: 1;
+    float: right;
+    width: 9.6rem;
+    max-height: calc(100vh - 5rem);
+    margin-right: -11.4rem;
+    overflow-y: auto; /* scrolls if the list outgrows the screen */
+
+    .post-months__narrow {
+      display: none;
+    }
+
+    .post-months__wide {
+      display: block;
+    }
+  }
+}
