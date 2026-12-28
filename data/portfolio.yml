@@ -4,9 +4,9 @@
   image: assets/images/hero/chess-set.webp
   links:
     - name: HTML5
-      url: https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm
+      url: https://emcham.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm
     - name: PDF
-      url: https://edwardmcham.github.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf
+      url: https://emcham.io/ChessSmackdown/help/Content/Resources/PrintPDF/ChessSmackdownPlayersGuide.pdf
     - name: GitHub
       url: https://github.com/edwardmcham/ChessSmackdown
 

@@ -15,7 +15,7 @@ tags:
 
 # ![banner](https://github.com/edwardmcham/ChessSmackdown/raw/main/help/Content/img/chess_smackdown_banner.png) Chess Smackdown Is Live!!!
 
-[:material-play-circle:](https://edwardmcham.github.io/ChessSmackdown/ "Play it now »")
+[:material-play-circle:](https://emcham.io/ChessSmackdown/ "Play it now »")
 
 ## Where It Started
 
@@ -38,7 +38,7 @@ A single house rule doesn't stay a house rule for long once you start building i
   
 ## How to Play
 
-Open the [game](https://edwardmcham.github.io/ChessSmackdown/), pick **Human (pass & play)** or **Computer**, draw for color, and go. Legal moves highlight when you tap a piece; captures trigger the card battle overlay automatically. The full rule book — King Battles, Sniper mechanics, Armageddon, all of it — lives in the [Player's Guide](https://edwardmcham.github.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm), built with MadCap Flare and covered in more detail in [the last post](/blog/2026/07/07/17-57-09-chess-smackdown-single-sourcing-a-card-game-with-madcap-flare) about single-sourcing it.
+Open the [game](https://emcham.io/ChessSmackdown/), pick **Human (pass & play)** or **Computer**, draw for color, and go. Legal moves highlight when you tap a piece; captures trigger the card battle overlay automatically. The full rule book — King Battles, Sniper mechanics, Armageddon, all of it — lives in the [Player's Guide](https://emcham.io/ChessSmackdown/help/Content/Chess%20Smackdown%20%E2%80%94%20Players%20Guide.htm), built with MadCap Flare and covered in more detail in [the last post](/blog/2026/07/07/17-57-09-chess-smackdown-single-sourcing-a-card-game-with-madcap-flare) about single-sourcing it.
 
 ## Why I Built It This Way
 

@@ -215,10 +215,10 @@
 
   /* Printer icon in the Resume button */
   .hero-c__print svg {
-    width: 1.2em;
-    height: 1.2em;
-    margin-right: 0.2em;
-    vertical-align: -0.2em;
+    width: 1.6em;
+    height: 1.6em;
+    margin-right: 0.75em;
+    vertical-align: -0.4em;
     fill: none;
     stroke: currentColor;
   }

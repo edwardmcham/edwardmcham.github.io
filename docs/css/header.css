@@ -60,3 +60,61 @@
     padding-inline-end: 1.2rem;
   }
 }
+
+/* Tint the moon logo to match each theme */
+.md-logo img {
+  filter: grayscale(1) brightness(1.35); /* Light: gray */
+}
+
+:root:has(#__palette_0:checked) .md-logo img {
+  filter: grayscale(1) brightness(1.2) sepia(1) hue-rotate(185deg) saturate(0.7); /* Auto: blue-gray */
+}
+
+[data-md-color-primary="emc-sepia"] .md-logo img {
+  filter: grayscale(1) brightness(1.15) sepia(0.85); /* Sepia: tan */
+}
+
+[data-md-color-primary="emc-dark"] .md-logo img {
+  filter: grayscale(1) brightness(1.3) sepia(1) hue-rotate(295deg) saturate(0.8); /* Dark: rose */
+}
+
+/* Make the site name part of the logo's home link. This invisible box covers the name, and goes away when the page title replaces it. */
+.md-header__button.md-logo {
+  position: relative;
+}
+
+.md-header__button.md-logo::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  z-index: 1;
+  width: 5.5rem;
+  content: "";
+}
+
+.md-header:has(.md-header__title--active) .md-logo::after {
+  display: none;
+}
+
+/* Phones and narrow windows: Zensical hides the logo there, so bring its link back as an invisible box over the site name. */
+@media (max-width: 76.234375em) {
+  .md-header__inner {
+    position: relative;
+  }
+
+  .md-header:not(:has(.md-header__title--active)) .md-header__button.md-logo {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 2.7rem;
+    z-index: 1;
+    width: 5.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-header__button.md-logo::after,
+  .md-header__button.md-logo img {
+    display: none;
+  }
+}

@@ -34,7 +34,7 @@ graph TD
     B --> C[Check the generated<br/>HTML directly]
     C --> D[Feature is<br/>missing]
     D --> E[Fall back: raw HTML,<br/>or in-page Jinja]
-    click E "https://edwardmcham.github.io/" "View the working result live" _blank
+    click E "https://emcham.io/" "View the working result live" _blank
 ```
 
 ## Code changes, by file
@@ -57,6 +57,6 @@ graph TD
 
 The hero layout and the dynamic email link both work reliably now — through a different mechanism than first attempted, not through Zensical fixing anything.
 
-See it live: [edwardmcham.github.io](https://edwardmcham.github.io/)
+See it live: [emcham.io](https://emcham.io/)
 
 {{ post_nav(page.url) }}

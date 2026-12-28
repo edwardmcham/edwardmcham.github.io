@@ -70,6 +70,6 @@ No CSS changes were needed — the existing `.job-meta-sep` styling rule applied
 
 Every `|` on the resume page — job entries, the header subtitle, and every line in Education/Certifications, including ones with no links at all — now gets consistent spacing from one function, with no dependency on knowing every HTML shape in advance.
 
-See it live: [edwardmcham.github.io/resume/](https://edwardmcham.github.io/resume/)
+See it live: [emcham.io/resume/](https://emcham.io/resume/)
 
 {{ post_nav(page.url) }}
