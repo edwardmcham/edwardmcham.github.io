@@ -95,3 +95,26 @@
 .md-header:has(.md-header__title--active) .md-logo::after {
   display: none;
 }
+
+/* Phones and narrow windows: Zensical hides the logo there, so bring its link back as an invisible box over the site name. */
+@media (max-width: 76.234375em) {
+  .md-header__inner {
+    position: relative;
+  }
+
+  .md-header:not(:has(.md-header__title--active)) .md-header__button.md-logo {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 2.7rem;
+    z-index: 1;
+    width: 5.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .md-header__button.md-logo::after,
+  .md-header__button.md-logo img {
+    display: none;
+  }
+}
