@@ -33,11 +33,11 @@ hide: [navigation, toc]
       <div class="hero-c__box">
         <div class="hero-c__head">
           <h2 id="latest-posts">Latest posts</h2>
-          <a class="m-only" href="blog.md">All posts »</a>
+          <a class="m-only" href="blog/index.md">All posts »</a>
         </div>
         {{ recent_posts(3) }}
       </div>
-      <a class="md-button d-only" href="blog.md">View all posts »</a>
+      <a class="md-button d-only" href="blog/index.md">View all posts »</a>
     </aside>
   </div>
 </section>

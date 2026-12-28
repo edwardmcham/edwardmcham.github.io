@@ -6,4 +6,3 @@ tags:
 
 # Blog
 
-{{ all_posts_grouped() }}

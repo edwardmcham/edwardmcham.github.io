@@ -17,7 +17,7 @@ nav = [
     { "Home" = "index.md" },
     { "Resume" = "resume.md" },
     { "Portfolio" = "portfolio.md" },
-    { "Blog" = "blog.md" },
+    { "Blog" = "blog/index.md" },
 ]
 
 # Load order matters: later files can override earlier ones.
@@ -207,3 +207,10 @@ minify_inline_js = true
 
 [project.plugins.privacy]
 assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"]
+
+# Blog: posts are in docs/blog/posts. The two post_url settings keep
+# the addresses that the posts had before the plugin.
+[project.plugins.blog]
+post_url_format = "{date}/{file}"
+post_url_date_format = "yyyy/MM/dd"
+archive = false

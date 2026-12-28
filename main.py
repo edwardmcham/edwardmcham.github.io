@@ -200,6 +200,7 @@ def define_env(env):
 
     def _strip_markdown(text):
         """Roughly strip Markdown formatting for a plain-text excerpt."""
+        text = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)  # HTML comments, such as the blog's "more" marker
         text = re.sub(r'\{\{.*?\}\}', '', text)  # strip Jinja macro calls, e.g. {{ post_nav(page.url) }}
         text = re.sub(r'!\[([^\]]*)\]\([^)]+\)', '', text)  # omit Markdown images entirely (must run before the link regex below)
         text = re.sub(r':[a-z0-9_-]+:', '', text)  # omit Material/emoji icon shortcodes, e.g. :material-play-circle:
@@ -214,7 +215,7 @@ def define_env(env):
         all_posts_grouped() so the scanning logic exists in exactly
         one place.
         """
-        blog_dir = os.path.join(docs_dir, "blog")
+        blog_dir = os.path.join(docs_dir, "blog", "posts")
         files = glob.glob(os.path.join(blog_dir, "**", "*.md"), recursive=True)
 
         posts = []
@@ -286,7 +287,7 @@ def define_env(env):
 
         more_link = (
             '<p class="recent-posts-more">'
-            '<a href="blog.md"><span class="post-icon-inline">{icon}</span>More »</a>'
+            '<a href="blog/index.md"><span class="post-icon-inline">{icon}</span>More »</a>'
             '</p>'
         ).format(icon=icon_svg)
 
