@@ -44,8 +44,8 @@ hide: [navigation, toc]
 
 <section class="cards-c" aria-label="Portfolio">
   <p class="cards-c__all">
-    <a class="md-button d-only" href="portfolio.md">View full portfolio »</a>
-    <a class="m-only" href="portfolio.md">View full portfolio »</a>
+    <a class="md-button d-only" href="portfolio/index.md">View full portfolio »</a>
+    <a class="m-only" href="portfolio/index.md">View full portfolio »</a>
   </p>
   <div class="cards-c__grid">
     {{ portfolio_cards() }}
