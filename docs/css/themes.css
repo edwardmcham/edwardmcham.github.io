@@ -19,11 +19,9 @@
 }
 
 [data-md-color-scheme="slate"] {
-  --emc-badge: #f2d28c; /* creamy yellow */
   --emc-pdf: #ff8a80; /* light red */
   --emc-new: #2ecc71;
   --emc-new-shadow: drop-shadow(0 0 4px #2ecc71);
-  --emc-post-nav: #f5e6b3; /* pale yellow */
 }
 
 /* Code colors with AAA contrast */
