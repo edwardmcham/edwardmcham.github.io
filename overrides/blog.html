@@ -1,0 +1,60 @@
+{# Blog page: Zensical's blog.html, plus month links and year headings. #}
+{% extends "main.html" %}
+{% set months = ["January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December"] %}
+
+{# Month links. Each year folds up, and the newest starts open. Years that
+   share a name close each other, so only one is open at a time. #}
+{% macro month_links(name) %}
+  <ul>
+    {% for post in posts %}
+      {% set day = post.config.date.created | string %}
+      {% set last = loop.previtem.config.date.created | string if loop.previtem else "" %}
+      {% if day[:4] != last[:4] %}
+        {% if last %}</ul></details></li>{% endif %}
+        <li><details name="{{ name }}"{% if loop.first %} open{% endif %}><summary>{{ day[:4] }}</summary><ul>
+      {% endif %}
+      {% if day[:7] != last[:7] %}
+        {% set month = months[day[5:7] | int - 1] %}
+        <li><a href="#posts-{{ day[:7] }}" aria-label="{{ month }} {{ day[:4] }}">{{ month[:3] }}</a></li>
+      {% endif %}
+      {% if loop.last %}</ul></details></li>{% endif %}
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="md-content__inner">
+      <header class="md-typeset">
+        <a id="__skip" tabindex="-1"></a>
+        {{ page.content }}
+      </header>
+      <nav class="post-months" aria-label="Posts by month">
+        {# Phones: starts closed. Wide screens: starts open. CSS shows one. #}
+        <details class="post-months__narrow">
+          <summary>Jump to a month</summary>
+          {{ month_links("years-narrow") }}
+        </details>
+        <details class="post-months__wide" open>
+          <summary>Jump to a month</summary>
+          {{ month_links("years-wide") }}
+        </details>
+      </nav>
+      {% for post in posts %}
+        {% set day = post.config.date.created | string %}
+        {% set last = loop.previtem.config.date.created | string if loop.previtem else "" %}
+        {% if day[:7] != last[:7] %}
+          <span class="post-month" id="posts-{{ day[:7] }}"></span>
+        {% endif %}
+        {% if day[:4] != last[:4] %}
+          <h2 class="post-year">{{ day[:4] }}</h2>
+        {% endif %}
+        {% include "partials/post.html" %}
+      {% endfor %}
+      {% if pagination %}
+        {% include "partials/pagination.html" %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,9 +1,8 @@
 <#
 .SYNOPSIS
     Scaffolds a new blog post: prompts for a title, creates the dated
-    folder (docs/blog/YYYY/MM/DD/), and writes a Markdown file with
-    title + date front matter and post_nav(page.url) calls already
-    placed at both the top and bottom, then opens it in VS Code.
+    folder (docs/blog/posts/YYYY/MM/DD/), writes a Markdown file with
+    title + date front matter, then opens it in VS Code.
 
 .NOTES
     Filenames use a time prefix (HH-mm-ss-slug.md) so more than one
@@ -13,19 +12,15 @@
     Re-prompts for a different title if a post with the same title
     already exists in that day's folder. The same title on a
     DIFFERENT date is untouched and allowed.
-
-    post_nav(page.url) needs no manual path typing -- page.url is a
-    built-in value Zensical provides automatically for every page, so
-    the same exact call works unchanged in every post.
 #>
 
 do {
     $Title = Read-Host "Blog post title"
 
     # Build today's date/time and the target folder path
-    # (docs/blog/YYYY/MM/DD/) from the current moment.
+    # (docs/blog/posts/YYYY/MM/DD/) from the current moment.
     $now = Get-Date
-    $folder = "docs\blog\$($now.ToString('yyyy'))\$($now.ToString('MM'))\$($now.ToString('dd'))"
+    $folder = "docs\blog\posts\$($now.ToString('yyyy'))\$($now.ToString('MM'))\$($now.ToString('dd'))"
     New-Item -ItemType Directory -Path $folder -Force | Out-Null
 
     # Build a URL-safe filename: lowercase, non-alphanumeric runs
@@ -44,25 +39,24 @@ do {
     }
 } while (-not $Title)
 
-# Front matter block every post needs: title and date drive
-# recent_posts() in main.py, which sorts and lists posts on the home
-# page using these fields (never the file's modified timestamp).
-# post_nav(page.url) appears both right after the front matter (so
-# readers can jump to another post without scrolling) and again at
-# the very bottom -- write the actual post content between the two.
+# Front matter block every post needs. The blog plugin stops the build
+# if a post has no date. The title goes in single quotes, so a colon in
+# it can't break the build. Text above the "more" line shows on the
+# Blog page; the rest shows only on the post's own page.
+$safeTitle = $Title -replace "'", "''"
 $frontMatter = @"
 ---
-title: $Title
+title: '$safeTitle'
 date: $($now.ToString('yyyy-MM-dd HH:mm:ss'))
 tags:
   - Blog
 ---
 
-{{ post_nav(page.url) }}
+Write the introduction here.
 
+<!-- more -->
 
-
-{{ post_nav(page.url) }}
+Write the rest of the post here.
 "@
 
 Set-Content -Path $filePath -Value $frontMatter -Encoding UTF8

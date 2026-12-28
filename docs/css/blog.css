@@ -85,7 +85,7 @@
 }
 
 /* "New post" badge */
-.new-badge {
+.new-badge:not([hidden]) {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -95,125 +95,223 @@
     width: 1.5em;
     height: 1.5em;
     vertical-align: -0.45em;
+    fill: currentColor;
+    background: linear-gradient(#111 0 0) center / 75% 50% no-repeat; /* dark letters */
     filter: var(--emc-new-shadow);
   }
 }
 
-/* Expand all and Collapse all buttons on the Blog page */
-.blog-controls {
-  display: flex;
-  gap: 0.75em;
-  margin-bottom: 1.5em;
+/* Blog plugin: Zensical's gray details text is too light for WCAG AAA */
+.md-post__meta,
+.md-post__title,
+.md-post__back,
+.md-post__meta .md-nav__link,
+.md-post__back .md-nav__link {
+  color: var(--md-default-fg-color);
+}
 
-  & button {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    min-height: 2.2rem;
-    padding: 0.4em 0.7em;
-    border: 1px solid var(--md-default-fg-color--lighter);
-    border-radius: 4px;
-    background: none;
-    color: currentColor;
-    font-size: 0.6rem;
-    cursor: pointer;
+.md-post__action a,
+.md-pagination__link,
+.md-pagination__current,
+.md-post__back .md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.2rem; /* 44 pixels */
+  min-height: 2.2rem;
+}
 
-    @media (max-width: 600px) {
-      padding-bottom: 0;
-      font-size: 1rem;
+/* Post titles can hold a picture, so they stay a block */
+.md-post--excerpt .toclink {
+  display: inline-block;
+  min-height: 2.2rem;
+}
+
+/* Icon beside each post on the Blog page. It repeats the title link, so
+   it's hidden from screen readers and skipped by the Tab key. */
+.md-post--excerpt {
+  --post-icon-size: 3.4rem;
+  --post-indent: calc(var(--post-icon-size) + 0.8rem);
+
+  position: relative;
+  padding-left: var(--post-indent);
+
+  .post-link-icon {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    color: var(--md-typeset-a-color);
+    opacity: 0.75; /* at least 0.6 keeps 3:1 contrast in every theme */
+    transition: opacity 0.2s;
+
+    & svg {
+      display: block;
+      width: var(--post-icon-size);
+      height: var(--post-icon-size);
     }
   }
 
-  .btn-icon svg {
-    flex-shrink: 0;
-    width: 1.1em;
-    height: 1.1em;
-    fill: none;
-    stroke: currentColor;
+  /* Pointing at the icon, or using the title link, shows it in full */
+  .post-link-icon:hover,
+  &:has(h2 .toclink:hover, h2 .toclink:focus-visible) .post-link-icon {
+    opacity: 1;
   }
 
-  .btn-label {
-    @media (max-width: 600px) {
-      display: none;
+  /* NEW badge, centered under the icon */
+  .new-badge {
+    position: absolute;
+    top: 3.5rem;
+    left: calc((var(--post-icon-size) - 2.2rem) / 2);
+
+    & svg {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+  }
+
+  /* Phones: indent only the date and title, so the text keeps its width */
+  @media (max-width: 600px) {
+    padding-left: 0;
+
+    .md-post__header,
+    .md-post__content > h2 {
+      margin-left: var(--post-indent);
+    }
+
+    /* Keep the text clear of the badge */
+    &:has(.new-badge:not([hidden])) .md-post__content > h2 {
+      min-height: 4rem;
     }
   }
 }
 
-/* Month groups on the Blog page. Zensical styles every <details> as an
-   admonition, so its icon, border and tint are reset here. */
-.md-typeset .month-group {
-  border: none;
-  background: rgba(88, 166, 255, 0.05);
-  box-shadow: none;
+/* Year headings between posts */
+.post-year {
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.1rem solid var(--md-typeset-a-color);
+  font-size: 1.2rem;
+  font-weight: 500;
 }
 
-.month-group {
-  & summary {
-    padding: 0.4em 0;
-    font-size: 1.1rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  & > summary::before {
-    display: none;
-  }
-
-  .recent-posts {
-    margin-top: 0.5em;
-    padding-left: 1.2em;
-  }
-
-  .new-badge svg {
-    width: 1.65em;
-    height: 1.65em;
-    vertical-align: -0.5em;
-  }
+/* Where each month link lands */
+.post-month {
+  display: block;
+  scroll-margin-top: 4rem; /* clears the header */
 }
 
-/* Newer and Older links on each post */
-.post-nav {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
+/* Month links: a dropdown above the posts, or beside them on wide screens */
+.post-months {
+  margin-bottom: 1.6rem;
+  font-size: 0.7rem;
 
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & summary,
   & a {
     display: flex;
     align-items: center;
-    gap: 0.4em;
-    font-size: 0.5rem;
+    min-height: 2.2rem; /* 44 pixels */
+    color: var(--md-typeset-a-color);
   }
 
-  [data-md-color-scheme="slate"] & a {
-    color: var(--emc-post-nav);
+  & summary {
+    justify-content: space-between;
+    padding: 0 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
 
-    &:hover {
-      opacity: 1;
+    /* Arrow */
+    &::after {
+      width: 0.4rem;
+      height: 0.4rem;
+      border: solid currentColor;
+      border-width: 0 0.1rem 0.1rem 0;
+      transform: translateY(-25%) rotate(45deg);
+      content: "";
     }
   }
 
-  @media (max-width: 600px) {
-    gap: 1.2em;
+  & [open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  /* The menu's own button, and the month buttons */
+  & > details > summary,
+  & a {
+    border: 0.05rem solid var(--md-typeset-a-color);
+    border-radius: 0.3rem;
+    background-color: var(--md-default-bg-color);
+  }
+
+  & a {
+    justify-content: center;
+  }
+
+  & a:hover {
+    background-color: var(--md-typeset-a-color);
+    color: var(--md-default-bg-color);
+  }
+
+  /* Months in a year */
+  & ul ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.8rem, 1fr));
+    gap: 0.4rem;
+    padding: 0.2rem 0 0.6rem;
+  }
+
+  /* Open menu on phones: a tinted box shows where it ends */
+  .post-months__narrow[open] {
+    padding: 0.6rem;
+    border-radius: 0.3rem;
+    background-color: color-mix(in srgb, var(--md-typeset-a-color) 15%, transparent);
+
+    /* Page background, so the year names keep their contrast */
+    & li summary {
+      margin-top: 0.4rem;
+      border-radius: 0.3rem;
+      background-color: var(--md-default-bg-color);
+    }
+
+    /* Phones: three rows of four large buttons. Tablets: two rows of six */
+    & ul ul {
+      grid-template-columns: repeat(4, 1fr);
+      padding-top: 0.4rem;
+
+      @media (min-width: 600px) {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
 
     & a {
-      gap: 0.5em;
-      font-size: 0.6rem;
+      min-height: 2.4rem; /* 48 pixels */
     }
   }
-}
 
-.post-nav-icon svg {
-  flex-shrink: 0;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.15em;
-  fill: none;
-  stroke: currentColor;
+  .post-months__wide {
+    display: none;
+  }
 
-  @media (max-width: 600px) {
-    width: 2em;
-    height: 2em;
+  @media (min-width: 76.25em) {
+    position: sticky;
+    top: 4.2rem;
+    z-index: 1;
+    float: right;
+    width: 9.6rem;
+    max-height: calc(100vh - 5rem);
+    margin-right: -11.4rem;
+    overflow-y: auto; /* scrolls if the list outgrows the screen */
+
+    .post-months__narrow {
+      display: none;
+    }
+
+    .post-months__wide {
+      display: block;
+    }
   }
 }

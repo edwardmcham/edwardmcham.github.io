@@ -5,9 +5,11 @@ tags:
   - Blog
 ---
 
-{{ post_nav(page.url) }}
+
 
 A small formatting request — add breathing room around the `|` separators between company, location, and dates on the resume page — turned into a useful lesson about when to stop special-casing and generalize instead.
+
+<!-- more -->
 
 ## Before
 
@@ -21,7 +23,7 @@ The very next line needing the same spacing — the header subtitle ("Senior Tec
 
 Instead of pattern-matching specific known HTML shapes, walk every text node in the page's content directly using a `TreeWalker`, and wrap any literal `|` character found — regardless of what surrounds it. One function replaces three, and it doesn't care whether future content has yet another new shape.
 
-```
+```text
 Old approach:                    New approach:
 Shape A -> special function A    Walk every text node in the page
 Shape B -> special function B    Find any "|" character
@@ -32,6 +34,7 @@ Shape C -> special function C    Wrap it in a <span>, skip already-wrapped ones
 ## Code changes, by file
 
 **`docs/javascripts/extra.js`** — one function replacing three:
+
 ```javascript
 function initPipeSeparators() {
   var root = document.querySelector(".md-content__inner.md-typeset");
@@ -71,5 +74,3 @@ No CSS changes were needed — the existing `.job-meta-sep` styling rule applied
 Every `|` on the resume page — job entries, the header subtitle, and every line in Education/Certifications, including ones with no links at all — now gets consistent spacing from one function, with no dependency on knowing every HTML shape in advance.
 
 See it live: [emcham.io/resume/](https://emcham.io/resume/)
-
-{{ post_nav(page.url) }}

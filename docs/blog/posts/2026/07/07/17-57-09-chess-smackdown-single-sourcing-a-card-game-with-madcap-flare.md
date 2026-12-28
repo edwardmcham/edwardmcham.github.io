@@ -8,11 +8,13 @@ tags:
   - portfolio
 ---
 
-{{ post_nav(page.url) }}
+
 
 ## Where the Idea came From
 
 Chess Smackdown started at my neighbor's kitchen table. Their two sons, 15 and 12, and I wanted to make chess less predictable. We landed on resolving captures with a card battle instead of a straight piece-value swap: three cards face down, one face up, higher card wins. Add Jokers (a. k. a. *Snipers*) for bonus effects. Drop check and checkmate. The result plays fast and stays tense until the last king falls.
+
+<!-- more -->
 
 ![Chess Smackdown board and cards](/assets/images/chess-king_51x55.png "EEK!!!") &nbsp;&nbsp; ![Sniper card](/assets/images/evil_joker_card_238x362.jpg "HA HA HA!!!")
 
@@ -43,5 +45,3 @@ Two things I'd add with more time:
 - MadCap Central for publishing instead of a manual Git push
 
 For now, this got me through Flare's project structure and one real single-sourcing pass, start to finish.
-
-{{ post_nav(page.url) }}

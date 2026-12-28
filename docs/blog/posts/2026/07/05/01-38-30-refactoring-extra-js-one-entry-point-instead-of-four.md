@@ -5,9 +5,11 @@ tags:
   - Blog
 ---
 
-{{ post_nav(page.url) }}
+
 
 Tonight's site work kept adding small pieces of client-side behavior — external link handling, a lightbox modal, a dynamic copyright year, icon injection. Each one got its own `document$.subscribe()` call as it was added. By the fourth one, the file was harder to scan than it needed to be.
+
+<!-- more -->
 
 ## Before
 
@@ -21,7 +23,7 @@ Nothing was actually broken — each block worked correctly on its own. But with
 
 `document$` is an observable that fires once per page view. Calling `.subscribe()` multiple times just registers multiple callbacks for that same event — there's no extra network request or measurable performance cost either way. So consolidating to one subscription is a readability choice, not an optimization: name each behavior as its own function, then call all of them from a single shared subscription at the bottom of the file.
 
-```
+```text
 Before:                          After:
 subscribe() { ... links ... }    function initExternalLinks() { ... }
 subscribe() { ... lightbox ... } function initGLightbox() { ... }
@@ -39,6 +41,7 @@ subscribe() { ... icons ... }    function initNavIcons() { ... }
 ## Code changes, by file
 
 **`docs/javascripts/extra.js`** — each behavior became a named function, called once from a shared subscription:
+
 ```javascript
 function initExternalLinks() {
   // external link target="_blank" + icon logic
@@ -69,5 +72,3 @@ document$.subscribe(function() {
 One place in the file now shows exactly what runs on every page load, in a guaranteed order — no change in actual behavior or performance, just a clearer file to come back to later.
 
 See it live: [emcham.io](https://emcham.io/)
-
-{{ post_nav(page.url) }}

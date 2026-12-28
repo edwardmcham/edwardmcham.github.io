@@ -11,7 +11,7 @@ emcham.io — Edward McHam's resume/portfolio/blog site, built with [Zensical](h
 - **Build + run dev server (Windows):** `start-site.bat` (or the VS Code task "Start Zensical Site", which runs automatically on folder open). Activates `.venv`, runs `py -m zensical build --clean`, then `py -m zensical serve --open`.
 - **Manual build:** `zensical build --clean` (output goes to `site/`, which is gitignored — never hand-edit it).
 - **Manual serve:** `zensical serve --open`.
-- **Scaffold a new blog post:** `.\New-BlogPost.ps1` — prompts for a title, creates `docs/blog/YYYY/MM/DD/HH-mm-ss-slug.md` with front matter (`title`, `date`, `tags`) and `{{ post_nav(page.url) }}` calls already placed, then opens it in VS Code. Always use this instead of hand-creating post files — the filename/front matter conventions matter (see Architecture below).
+- **Scaffold a new blog post:** `.\New-BlogPost.ps1` — prompts for a title, creates `docs/blog/posts/YYYY/MM/DD/HH-mm-ss-slug.md` with front matter (`title`, `date`, `tags`) and a `<!-- more -->` marker, then opens it in VS Code. Always use this instead of hand-creating post files — the filename/front matter conventions matter (see Architecture below).
 - No test suite or linter is configured in this repo.
 
 ## Architecture
@@ -35,14 +35,12 @@ Zensical auto-discovers `define_env(env)` and calls it once per build; every fun
 
 - `social_icons()` — renders the social/contact icon row (reads `zensical.toml`, see above).
 - `recent_posts(count=5)` — home page's "recent posts" widget.
-- `post_nav(current_url)` — Newer/Older links on individual posts; called as `{{ post_nav(page.url) }}`.
-- `all_posts_grouped()` — full blog index on `blog.md`, grouped by month into collapsible `<details>`.
 
-All four post-listing macros share `_get_all_posts()`, which scans `docs/blog/**/*.md`, reads YAML front matter (`title`, `date` — **never file mtime**, since GitHub Actions checkouts reset file timestamps), and sorts newest-first. Because `list.sort` is stable, posts with an identical `date` fall back to filesystem/glob order (arbitrary) — the blog post filename's time prefix exists specifically to avoid same-day collisions and keep sort order meaningful. `.svg` icons from `docs/assets/icons/` are cached per-build in `_icon_cache` since multiple macros reuse the same icons.
+`recent_posts()` uses `_get_all_posts()`, which scans `docs/blog/posts/**/*.md`, reads YAML front matter (`title`, `date` — **never file mtime**, since GitHub Actions checkouts reset file timestamps), and sorts newest-first. Because `list.sort` is stable, posts with an identical `date` fall back to filesystem/glob order (arbitrary) — the blog post filename's time prefix exists specifically to avoid same-day collisions and keep sort order meaningful. `.svg` icons from `docs/assets/icons/` are cached per-build in `_icon_cache`.
 
 ### Blog post structure
 
-Posts live at `docs/blog/YYYY/MM/DD/HH-mm-ss-slug.md`, always created via `New-BlogPost.ps1`. The time-prefixed filename lets multiple posts share a day while still sorting correctly by filename. Front matter needs `title` and `date` (`YYYY-MM-DD HH:MM:SS`); `post_nav(page.url)` is placed at both the top and bottom of the post body.
+Posts live at `docs/blog/posts/YYYY/MM/DD/HH-mm-ss-slug.md`, always created via `New-BlogPost.ps1`. The time-prefixed filename lets multiple posts share a day while still sorting correctly by filename. Front matter needs `title` and `date` (`YYYY-MM-DD HH:MM:SS`).
 
 Never duplicate YAML front matter in a post file — each post needs exactly one front matter block (`---`-delimited) at the very top. A second block later in the file doesn't error; Zensical just renders wrong (e.g. the extra `---`s render as literal text or content silently drops), so check for this first if a post looks broken with no build error.
 
@@ -61,4 +59,4 @@ One ES module per feature. `main.js` imports them all and starts them from a sin
 ### Content reuse patterns
 
 - `pymdownx.snippets` (`base_path = ["includes"]`) enables `--8<-- "file"` includes — no page uses it now.
-- Icons referenced by name (e.g. `newspaper`, `chevron-left`) resolve to `docs/assets/icons/<name>.svg`, read either server-side by `main.py`'s `_read_icon()` or client-side by `docs/js/icon-loader.js`.
+- Icons referenced by name (e.g. `newspaper`) resolve to `docs/assets/icons/<name>.svg`, read either server-side by `main.py`'s `_read_icon()` or client-side by `docs/js/icon-loader.js`.

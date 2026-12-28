@@ -6,9 +6,11 @@ tags:
   - Docs-as-Code
 ---
 
-{{ post_nav(page.url) }}
+
 
 An earlier post in this series covered single-sourcing contact info through a Python macro. The same discipline applied to something smaller but just as repetitive: every icon on the site.
+
+<!-- more -->
 
 ## Before
 
@@ -61,5 +63,3 @@ The same pattern already applied to the nav tab icons (`newspaper.svg`, `file-us
 Every icon on the site — social row, footer, nav tabs, external-link arrows — now traces back to exactly one `.svg` file each. Changing an icon's shape or swapping it out means editing one small file, not a string buried inside JavaScript or Python.
 
 See it live: [emcham.io](https://emcham.io/)
-
-{{ post_nav(page.url) }}
