@@ -6,6 +6,7 @@ import { initExternalLinks } from "./external-links.min.js";
 import { initHomeHero } from "./home-hero.min.js";
 import { initLightbox } from "./lightbox.min.js";
 import { initNavIcons } from "./nav-icons.min.js";
+import { showNewBadges } from "./new-badges.min.js";
 import { initSeparators } from "./separators.min.js";
 import { initThemeMenu } from "./theme-menu.min.js";
 
@@ -19,4 +20,5 @@ document$.subscribe(() => {
   initThemeMenu();
   initHomeHero();
   initBackToTop();
+  showNewBadges();
 });

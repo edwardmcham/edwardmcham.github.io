@@ -85,7 +85,7 @@
 }
 
 /* "New post" badge */
-.new-badge {
+.new-badge:not([hidden]) {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -95,6 +95,8 @@
     width: 1.5em;
     height: 1.5em;
     vertical-align: -0.45em;
+    fill: currentColor;
+    background: linear-gradient(#111 0 0) center / 75% 50% no-repeat; /* dark letters */
     filter: var(--emc-new-shadow);
   }
 }
@@ -154,6 +156,18 @@
     opacity: 1;
   }
 
+  /* NEW badge, centered under the icon */
+  .new-badge {
+    position: absolute;
+    top: 3.5rem;
+    left: calc((var(--post-icon-size) - 2.2rem) / 2);
+
+    & svg {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+  }
+
   /* Phones: indent only the date and title, so the text keeps its width */
   @media (max-width: 600px) {
     padding-left: 0;
@@ -161,6 +175,11 @@
     .md-post__header,
     .md-post__content > h2 {
       margin-left: var(--post-indent);
+    }
+
+    /* Keep the text clear of the badge */
+    &:has(.new-badge:not([hidden])) .md-post__content > h2 {
+      min-height: 4rem;
     }
   }
 }

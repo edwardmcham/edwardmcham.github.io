@@ -5,6 +5,7 @@
   <a class="post-link-icon" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
     {% include ".icons/lucide/newspaper.svg" %}
   </a>
+  <span class="new-badge" role="img" aria-label="New" data-date="{{ (post.config.date.created | string)[:19] | replace(" ", "T") }}" hidden>{% include ".icons/material/new-box.svg" %}</span>
   <header class="md-post__header">
     {% if post.authors %}
       <nav class="md-post__authors md-typeset">

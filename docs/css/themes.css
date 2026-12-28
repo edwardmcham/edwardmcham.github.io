@@ -3,8 +3,8 @@
 
 :root {
   --emc-badge: currentColor;
-  --emc-new: darkred;
-  --emc-new-shadow: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.45));
+  --emc-new: #39ff14; /* bright green */
+  --emc-new-shadow: drop-shadow(0 0 2px #39ff14) drop-shadow(0 0 5px #1fbf00);
   --emc-pdf: darkred;
 }
 
@@ -20,8 +20,6 @@
 
 [data-md-color-scheme="slate"] {
   --emc-pdf: #ff8a80; /* light red */
-  --emc-new: #2ecc71;
-  --emc-new-shadow: drop-shadow(0 0 4px #2ecc71);
 }
 
 /* Code colors with AAA contrast */
