@@ -99,123 +99,29 @@
   }
 }
 
-/* Expand all and Collapse all buttons on the Blog page */
-.blog-controls {
-  display: flex;
-  gap: 0.75em;
-  margin-bottom: 1.5em;
-
-  & button {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    min-height: 2.2rem;
-    padding: 0.4em 0.7em;
-    border: 1px solid var(--md-default-fg-color--lighter);
-    border-radius: 4px;
-    background: none;
-    color: currentColor;
-    font-size: 0.6rem;
-    cursor: pointer;
-
-    @media (max-width: 600px) {
-      padding-bottom: 0;
-      font-size: 1rem;
-    }
-  }
-
-  .btn-icon svg {
-    flex-shrink: 0;
-    width: 1.1em;
-    height: 1.1em;
-    fill: none;
-    stroke: currentColor;
-  }
-
-  .btn-label {
-    @media (max-width: 600px) {
-      display: none;
-    }
-  }
+/* Blog plugin: Zensical's gray details text is too light for WCAG AAA */
+.md-post__meta,
+.md-post__title,
+.md-post__back,
+.md-post__meta .md-nav__link,
+.md-post__back .md-nav__link {
+  color: var(--md-default-fg-color);
 }
 
-/* Month groups on the Blog page. Zensical styles every <details> as an
-   admonition, so its icon, border and tint are reset here. */
-.md-typeset .month-group {
-  border: none;
-  background: rgba(88, 166, 255, 0.05);
-  box-shadow: none;
+.md-post__action a,
+.md-pagination__link,
+.md-pagination__current,
+.md-post__back .md-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.2rem; /* 44 pixels */
+  min-height: 2.2rem;
 }
 
-.month-group {
-  & summary {
-    padding: 0.4em 0;
-    font-size: 1.1rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  & > summary::before {
-    display: none;
-  }
-
-  .recent-posts {
-    margin-top: 0.5em;
-    padding-left: 1.2em;
-  }
-
-  .new-badge svg {
-    width: 1.65em;
-    height: 1.65em;
-    vertical-align: -0.5em;
-  }
-}
-
-/* Newer and Older links on each post */
-.post-nav {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 2em;
-  padding-top: 1em;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
-
-  & a {
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    font-size: 0.5rem;
-  }
-
-  [data-md-color-scheme="slate"] & a {
-    color: var(--emc-post-nav);
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-
-  @media (max-width: 600px) {
-    gap: 1.2em;
-
-    & a {
-      gap: 0.5em;
-      font-size: 0.6rem;
-    }
-  }
-}
-
-.post-nav-icon svg {
-  flex-shrink: 0;
-  width: 1em;
-  height: 1em;
-  vertical-align: -0.15em;
-  fill: none;
-  stroke: currentColor;
-
-  @media (max-width: 600px) {
-    width: 2em;
-    height: 2em;
-  }
+/* Post titles can hold a picture, so they stay a block */
+.md-post--excerpt .toclink {
+  display: inline-block;
+  min-height: 2.2rem;
 }
 
 /* Icon beside each post on the Blog page. It repeats the title link, so

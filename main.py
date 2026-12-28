@@ -17,15 +17,15 @@ from datetime import datetime, timedelta
 import yaml
 import zensical_ui
 
-# "New post" badge appended after a post title by recent_posts() and
-# all_posts_grouped() when that post's front matter `date` is within
-# NEW_POST_WINDOW_DAYS. Uses the actual MDI "new-box" glyph inline
-# (fill="currentColor", same pattern as every other icon in this file)
-# rather than the :material-new-box: shortcode — macro output is raw
-# HTML dropped into the page, so it bypasses markdown's emoji-shortcode
-# processing and the shortcode text would render literally instead of
-# as an icon. Styled/colored per theme via the .new-badge class in
-# css/blog.css. Source: Pictogrammers Material Design Icons, "new-box".
+# "New post" badge appended after a post title by recent_posts()
+# when that post's front matter `date` is within NEW_POST_WINDOW_DAYS.
+# Uses the actual MDI "new-box" glyph inline (fill="currentColor",
+# same pattern as every other icon in this file) rather than the
+# :material-new-box: shortcode — macro output is raw HTML dropped into
+# the page, so it bypasses markdown's emoji-shortcode processing and
+# the shortcode text would render literally instead of as an icon.
+# Styled/colored per theme via the .new-badge class in css/blog.css.
+# Source: Pictogrammers Material Design Icons, "new-box".
 NEW_POST_BADGE = (
     '<span class="new-badge" role="img" aria-label="New">'
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">'
@@ -120,9 +120,7 @@ def define_env(env):
             return '<span class="card-c__icon" aria-hidden="true">' + f.read() + "</span>"
 
     # -----------------------------------------------------------------
-    # Icon file cache — used by recent_posts(), post_nav(), and
-    # all_posts_grouped() below. Each .svg file only gets read from
-    # disk once, no matter how many times that icon appears.
+    # Icon file cache — used by recent_posts().
     # -----------------------------------------------------------------
     _icon_cache = {}
 
@@ -201,7 +199,7 @@ def define_env(env):
     def _strip_markdown(text):
         """Roughly strip Markdown formatting for a plain-text excerpt."""
         text = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)  # HTML comments, such as the blog's "more" marker
-        text = re.sub(r'\{\{.*?\}\}', '', text)  # strip Jinja macro calls, e.g. {{ post_nav(page.url) }}
+        text = re.sub(r'\{\{.*?\}\}', '', text)  # strip Jinja macro calls
         text = re.sub(r'!\[([^\]]*)\]\([^)]+\)', '', text)  # omit Markdown images entirely (must run before the link regex below)
         text = re.sub(r':[a-z0-9_-]+:', '', text)  # omit Material/emoji icon shortcodes, e.g. :material-play-circle:
         text = re.sub(r'\[([^\]]*)\]\([^)]+\)', r'\1', text)  # links -> visible text (also matches empty-label links like [](url "title"))
@@ -211,9 +209,7 @@ def define_env(env):
     def _get_all_posts():
         """
         Scan docs/blog for every post with front matter title/date,
-        sorted newest-first. Shared by recent_posts(), post_nav(), and
-        all_posts_grouped() so the scanning logic exists in exactly
-        one place.
+        sorted newest-first. Used by recent_posts().
         """
         blog_dir = os.path.join(docs_dir, "blog", "posts")
         files = glob.glob(os.path.join(blog_dir, "**", "*.md"), recursive=True)
@@ -238,27 +234,16 @@ def define_env(env):
         """
         True if `post_date` (a post's front matter date) is within the
         last NEW_POST_WINDOW_DAYS days of the current build time.
-        Shared by recent_posts() and all_posts_grouped() so both use
-        the same cutoff.
+        Used by recent_posts().
         """
         return datetime.now() - post_date <= timedelta(days=NEW_POST_WINDOW_DAYS)
-
-    def _post_url(rel):
-        """
-        Convert a docs-relative .md path into an absolute site URL,
-        e.g. "blog/2026/07/05/slug.md" -> "/blog/2026/07/05/slug/".
-        Absolute (leading "/") so it resolves correctly regardless of
-        how deep the CURRENT page sits.
-        """
-        path = rel[:-3] if rel.endswith(".md") else rel
-        return "/" + path.rstrip("/") + "/"
 
     @env.macro
     def recent_posts(count=5):
         """
         Return an HTML list of the most recent `count` posts, each
         with an icon, title, date/time, and excerpt. Ends with a
-        right-aligned "More »" link to blog.md, using the same
+        right-aligned "More »" link to the Blog page, using the same
         newspaper icon as the Blog nav tab. Home page always sits at
         the site root, so plain relative hrefs are safe here.
 
@@ -292,107 +277,3 @@ def define_env(env):
         ).format(icon=icon_svg)
 
         return list_html + "\n" + more_link
-
-    @env.macro
-    def post_nav(current_url):
-        """
-        Show "Newer" / "Older" links at the bottom (and top) of a post,
-        based on the same sorted list recent_posts() uses.
-
-        current_url is the calling page's own page.url — a built-in
-        value Zensical provides automatically for every page, so no
-        post ever needs to manually type its own file path. Call this
-        as {{ post_nav(page.url) }} in every post.
-        """
-        def _norm(u):
-            return u.strip("/")
-
-        posts = _get_all_posts()
-        idx = next(
-            (i for i, p in enumerate(posts) if _norm(_post_url(p["rel"])) == _norm(current_url)),
-            None
-        )
-        if idx is None:
-            return ""
-
-        newer = posts[idx - 1] if idx > 0 else None
-        older = posts[idx + 1] if idx < len(posts) - 1 else None
-
-        arrow_left = _read_icon("chevron-left")
-        arrow_right = _read_icon("chevron-right")
-
-        parts = ['<nav class="post-nav">']
-        if newer:
-            parts.append(
-                '<a class="post-nav-newer" href="{url}">'
-                '<span class="post-nav-icon">{icon}</span>{title}</a>'.format(
-                    url=_post_url(newer["rel"]), icon=arrow_left, title=newer["title"]
-                )
-            )
-        if older:
-            parts.append(
-                '<a class="post-nav-older" href="{url}">'
-                '{title}<span class="post-nav-icon">{icon}</span></a>'.format(
-                    url=_post_url(older["rel"]), title=older["title"], icon=arrow_right
-                )
-            )
-        parts.append('</nav>')
-        return "\n".join(parts)
-
-    @env.macro
-    def all_posts_grouped():
-        """
-        Return every post, grouped by "Month Year" (most recent group
-        first), each group as a collapsible <details> block, expanded
-        by default. Includes Expand All / Collapse All buttons at the
-        top; js/blog-controls.js wires up their click behavior.
-
-        Uses _post_url() (absolute paths) rather than recent_posts()'s
-        relative paths, since this macro is called from blog.md, which
-        sits one level deep (/blog/) rather than at the site root.
-        """
-        posts = _get_all_posts()
-        icon_svg = _read_icon("newspaper")
-        expand_icon = _read_icon("chevrons-down")
-        collapse_icon = _read_icon("chevrons-up")
-
-        groups = []
-        current_label = None
-        for p in posts:
-            label = p["date"].strftime("%B %Y")
-            if label != current_label:
-                groups.append((label, []))
-                current_label = label
-            groups[-1][1].append(p)
-
-        parts = [
-            '<div class="blog-controls">'
-            '<button type="button" class="blog-expand-all" title="Expand all">'
-            '<span class="btn-icon">{expand}</span><span class="btn-label">Expand all</span></button>'
-            '<button type="button" class="blog-collapse-all" title="Collapse all">'
-            '<span class="btn-icon">{collapse}</span><span class="btn-label">Collapse all</span></button>'
-            '</div>'.format(expand=expand_icon, collapse=collapse_icon)
-        ]
-
-        for label, group_posts in groups:
-            items = []
-            for p in group_posts:
-                date_str = p["date"].strftime("%d-%b-%Y | %H:%M:%S").upper()
-                badge = NEW_POST_BADGE if _is_new_post(p["date"]) else ""
-                items.append(
-                    '<li><div class="post-header"><span class="post-icon">{icon}</span>'
-                    '<a href="{url}" class="post-title">{title}</a>{badge}</div>'
-                    '<span class="post-date">{date}</span>'
-                    '<p class="post-excerpt">{excerpt}</p></li>'.format(
-                        icon=icon_svg, url=_post_url(p["rel"]), title=p["title"],
-                        date=date_str, excerpt=p["excerpt"], badge=badge
-                    )
-                )
-            parts.append(
-                '<details class="month-group" open><summary>{label}</summary>'
-                '<ul class="recent-posts">\n{items}\n</ul></details>'.format(
-                    label=label, items="\n".join(items)
-                )
-            )
-
-        return "\n".join(parts)

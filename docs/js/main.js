@@ -1,7 +1,6 @@
 /* Starts every feature on each page view. Each feature has its own file;
    to add one, import its function here and call it below. */
 import { initBackToTop } from "./back-to-top.min.js";
-import { initBlogControls } from "./blog-controls.min.js";
 import { updateCopyrightYear } from "./copyright-year.min.js";
 import { initExternalLinks } from "./external-links.min.js";
 import { initHomeHero } from "./home-hero.min.js";
@@ -17,7 +16,6 @@ document$.subscribe(() => {
   updateCopyrightYear();
   initSeparators();
   initNavIcons();
-  initBlogControls();
   initThemeMenu();
   initHomeHero();
   initBackToTop();
