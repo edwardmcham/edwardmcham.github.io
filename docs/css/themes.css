@@ -79,3 +79,10 @@ body:has(#__palette_0:checked) {
   --md-primary-fg-color: #7b1e3a; /* maroon */
   --md-typeset-a-color: #efabbb; /* lighter, so links stay readable */
 }
+
+/* Color of links while you point at them. Zensical's blue is too dim for
+   WCAG AAA, so this uses each theme's link color. */
+[data-md-color-scheme] {
+  --md-accent-fg-color: var(--md-typeset-a-color);
+  --md-accent-bg-color: var(--md-default-bg-color); /* text on top of it */
+}
