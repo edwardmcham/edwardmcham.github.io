@@ -33,7 +33,7 @@ graph TD
     D --> E[Clean push]
     E --> F[GitHub Actions<br/>builds the site]
     F --> G[GitHub Pages<br/>deploys]
-    click G "https://edwardmcham.github.io/" "View the live site" _blank
+    click G "https://emcham.io/" "View the live site" _blank
 ```
 
 ## Code changes, by file
@@ -58,7 +58,7 @@ git push
 
 ## After
 
-The push succeeded, the Actions workflow ran green, and the site went live at [edwardmcham.github.io](https://edwardmcham.github.io/) — visible right now, with working navigation across Blog, Resume, and Portfolio.
+The push succeeded, the Actions workflow ran green, and the site went live at [emcham.io](https://emcham.io/) — visible right now, with working navigation across Blog, Resume, and Portfolio.
 
 **GitHub Actions run:** [github.com/edwardmcham/edwardmcham.github.io/actions/runs/28564549018](https://github.com/edwardmcham/edwardmcham.github.io/actions/runs/28564549018)
 

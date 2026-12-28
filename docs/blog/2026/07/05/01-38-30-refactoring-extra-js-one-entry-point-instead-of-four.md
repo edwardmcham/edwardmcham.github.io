@@ -68,6 +68,6 @@ document$.subscribe(function() {
 
 One place in the file now shows exactly what runs on every page load, in a guaranteed order — no change in actual behavior or performance, just a clearer file to come back to later.
 
-See it live: [edwardmcham.github.io](https://edwardmcham.github.io/)
+See it live: [emcham.io](https://emcham.io/)
 
 {{ post_nav(page.url) }}
