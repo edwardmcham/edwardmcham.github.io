@@ -31,6 +31,7 @@ extra_css = [
     "css/theme-menu.css",
     "css/back-to-top.css",
     "css/blog.css",
+    "css/portfolio.css",
     "css/home.css",
     "css/home-hero.css",
     "css/home-cards.css",

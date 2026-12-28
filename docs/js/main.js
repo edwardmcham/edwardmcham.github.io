@@ -7,6 +7,7 @@ import { initHomeHero } from "./home-hero.min.js";
 import { initLightbox } from "./lightbox.min.js";
 import { initNavIcons } from "./nav-icons.min.js";
 import { showNewBadges } from "./new-badges.min.js";
+import { initProjectFilters } from "./project-filters.min.js";
 import { initSeparators } from "./separators.min.js";
 import { initThemeMenu } from "./theme-menu.min.js";
 
@@ -21,4 +22,5 @@ document$.subscribe(() => {
   initHomeHero();
   initBackToTop();
   showNewBadges();
+  initProjectFilters();
 });
