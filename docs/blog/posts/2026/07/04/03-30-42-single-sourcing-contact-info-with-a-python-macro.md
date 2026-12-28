@@ -5,9 +5,11 @@ tags:
   - Blog
 ---
 
-{{ post_nav(page.url) }}
+
 
 Single-sourcing is a familiar idea from my FrameMaker work — one source file, multiple outputs, so a change in one place doesn't mean hunting down every duplicate. This site needed the same discipline for my contact links.
+
+<!-- more -->
 
 ## Before
 
@@ -35,6 +37,7 @@ graph TD
 ## Code changes, by file
 
 **`zensical.toml`** — the array itself; email's `link` is intentionally blank:
+
 ```toml
 [[project.extra.social]]
 icon = "fontawesome/solid/envelope"
@@ -43,6 +46,7 @@ name = "Email »"
 ```
 
 **`main.py`** — the macro that builds the inline row:
+
 ```python
 def define_env(env):
     @env.macro
@@ -54,6 +58,7 @@ def define_env(env):
 ```
 
 **`overrides/partials/social.html`** — one added line in the footer template:
+
 ```jinja
 {% if "envelope" in social.icon %}
   {% set href = "mailto:" ~ config.extra.site_author_email %}
@@ -67,5 +72,3 @@ The home page and resume page both show an identical, correctly-ordered icon row
 See it live: [emcham.io](https://emcham.io/) and [/resume/](https://emcham.io/resume/) — same row, same source.
 
 **GitHub Actions run:** [github.com/edwardmcham/edwardmcham.github.io/actions/runs/28714707973](https://github.com/edwardmcham/edwardmcham.github.io/actions/runs/28714707973)
-
-{{ post_nav(page.url) }}

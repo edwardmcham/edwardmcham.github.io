@@ -11,11 +11,13 @@ tags:
   - Claude
 ---
 
-{{ post_nav(page.url) }}
+
 
 # ![banner](https://github.com/edwardmcham/ChessSmackdown/raw/main/help/Content/img/chess_smackdown_banner.png) Chess Smackdown Is Live!!!
 
 [:material-play-circle:](https://emcham.io/ChessSmackdown/ "Play it now »")
+
+<!-- more -->
 
 ## Where It Started
 
@@ -45,5 +47,3 @@ Open the [game](https://emcham.io/ChessSmackdown/), pick **Human (pass & play)**
 No framework, no build pipeline for the game itself — just JavaScript, HTML, and CSS. The AI opponent was the harder problem: `expectiminimax` search, iterative deepening, and a weighted-random layer for instant-mode moves so it doesn't play *too* predictably at the fastest setting. All of it is covered by a `Node.js/jsdom` test harness, with Monte Carlo simulation to sanity-check the AI's move-selection probabilities instead of just eyeballing it.
 
 It's free, it's non-commercial, and it's exactly the game those two kids and I argued into existence at their kitchen table. Go play it.
-
-{{ post_nav(page.url) }}

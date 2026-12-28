@@ -217,3 +217,44 @@
     height: 2em;
   }
 }
+
+/* Icon beside each post on the Blog page. It repeats the title link, so
+   it's hidden from screen readers and skipped by the Tab key. */
+.md-post--excerpt {
+  --post-icon-size: 3.4rem;
+  --post-indent: calc(var(--post-icon-size) + 0.8rem);
+
+  position: relative;
+  padding-left: var(--post-indent);
+
+  .post-link-icon {
+    position: absolute;
+    top: 0.2rem;
+    left: 0;
+    color: var(--md-typeset-a-color);
+    opacity: 0.75; /* at least 0.6 keeps 3:1 contrast in every theme */
+    transition: opacity 0.2s;
+
+    & svg {
+      display: block;
+      width: var(--post-icon-size);
+      height: var(--post-icon-size);
+    }
+  }
+
+  /* Pointing at the icon, or using the title link, shows it in full */
+  .post-link-icon:hover,
+  &:has(h2 .toclink:hover, h2 .toclink:focus-visible) .post-link-icon {
+    opacity: 1;
+  }
+
+  /* Phones: indent only the date and title, so the text keeps its width */
+  @media (max-width: 600px) {
+    padding-left: 0;
+
+    .md-post__header,
+    .md-post__content > h2 {
+      margin-left: var(--post-indent);
+    }
+  }
+}

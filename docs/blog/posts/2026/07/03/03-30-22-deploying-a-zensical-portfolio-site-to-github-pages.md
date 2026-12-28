@@ -6,9 +6,11 @@ tags:
   - Docs-as-Code
 ---
 
-{{ post_nav(page.url) }}
+
 
 I've spent my career producing user guides, installation guides, and quick reference guides in FrameMaker — unstructured, PDF-first, built for print. This site is my first real step into docs-as-code: writing in Markdown, storing content in Git, and letting a build pipeline generate the actual pages.
+
+<!-- more -->
 
 ## Before: what Zensical gives you out of the box
 
@@ -40,7 +42,7 @@ graph TD
 
 **`.gitignore`** — added the three oversized files by exact relative path, so they stay on disk locally but never enter version control:
 
-```
+```text
 docs/portfolio/TM-9-2320-366-20-1.pdf
 docs/portfolio/TM-9-2320-365-20-1.pdf
 docs/portfolio/TM-9-2320-366-10-1.pdf
@@ -48,7 +50,7 @@ docs/portfolio/TM-9-2320-366-10-1.pdf
 
 **Terminal, one-time cleanup:**
 
-```
+```text
 git rm --cached "docs/portfolio/TM-9-2320-366-20-1.pdf" "docs/portfolio/TM-9-2320-365-20-1.pdf" "docs/portfolio/TM-9-2320-366-10-1.pdf"
 git commit --amend --no-edit
 git push
@@ -61,5 +63,3 @@ git push
 The push succeeded, the Actions workflow ran green, and the site went live at [emcham.io](https://emcham.io/) — visible right now, with working navigation across Blog, Resume, and Portfolio.
 
 **GitHub Actions run:** [github.com/edwardmcham/edwardmcham.github.io/actions/runs/28564549018](https://github.com/edwardmcham/edwardmcham.github.io/actions/runs/28564549018)
-
-{{ post_nav(page.url) }}
