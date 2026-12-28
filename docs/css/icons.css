@@ -59,12 +59,15 @@
   }
 }
 
-/* Zensical sets its own max-height here, so !important is needed */
-.md-typeset .twemoji svg,
+/* Bigger icon links. Zensical sizes page icons with --md-icon-size */
+.md-typeset a > .twemoji {
+  --md-icon-size: 2em;
+}
+
 .md-social__link svg {
-  width: 2em !important;
-  height: 2em !important;
-  max-height: 2em !important;
+  width: 2em;
+  height: 2em;
+  max-height: none;
 }
 
 /* Arrow after links that open a new tab, added by js/external-links.js */
