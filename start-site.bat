@@ -36,11 +36,10 @@ if defined FOUND_PID (
 echo Doing clean build...
 py -m zensical build --clean
 
-echo Starting Zensical dev server in the background...
-REM "start /b" runs the server without opening a new window,
-REM but its build/log output still prints to this console.
-start /b py -m zensical serve
-
+echo Starting Zensical dev server in its own window...
+REM "start" opens a new window, so the server's build messages don't
+REM mix with your commands. The first quoted text is the window's title.
+start "Zensical preview" py -m zensical serve
 echo Waiting for the dev server to finish its first build...
 
 :waitloop
