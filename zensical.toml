@@ -53,6 +53,7 @@ features = [
   "navigation.footer"
 ]
 favicon = "assets/images/favicon.png"
+logo = "assets/images/favicon.png"
 custom_dir = "overrides"   # -> overrides/partials/social.html
 
 [project.theme.icon]
