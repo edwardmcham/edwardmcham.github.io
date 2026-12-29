@@ -110,6 +110,37 @@
   color: var(--md-default-fg-color);
 }
 
+/* Date and reading time under a post's title. Only on narrow screens, where
+   Zensical would put them below the post. */
+.md-typeset .post-details {
+  display: none;
+
+  @media (max-width: 76.24em) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.2rem;
+    margin: -0.8rem 0 1.2rem;
+    font-size: 0.7rem;
+  }
+
+  & span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  & svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+}
+
+@media (max-width: 76.24em) {
+  .md-content--post:has(.post-details) > .md-sidebar--post {
+    display: none;
+  }
+}
+
 .md-post__action a,
 .md-pagination__link,
 .md-pagination__current,

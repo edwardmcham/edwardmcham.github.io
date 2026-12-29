@@ -1,0 +1,18 @@
+{# Page text: Zensical's content.html, changed to add a blog post's date and
+   reading time under its title, from post-details.html. #}
+{% include "partials/actions.html" %}
+{% if "<h1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true) }}</h1>
+  {% include "partials/post-details.html" %}
+  {{ page.content }}
+{% else %}
+  {# The title is part of the text, so split the text after it #}
+  {% set parts = page.content | split("</h1>", 1) %}
+  {{ parts[0] }}</h1>
+  {% include "partials/post-details.html" %}
+  {{ parts[1] }}
+{% endif %}
+{% include "partials/tags.html" %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}
