@@ -1,0 +1,326 @@
+/* Portfolio page and project pages. Markup: overrides/portfolio.html, overrides/project.html */
+
+/* Filters: always visible beside the list on wide screens, in a closed menu
+   above it on others. js/project-filters.js opens and closes it. */
+.project-menu {
+  margin: 1.2rem 0;
+
+  & > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.2rem; /* 44 pixels, for WCAG AAA */
+    padding: 0 0.8rem;
+    border: 1px solid var(--md-typeset-a-color);
+    border-radius: 0.3rem;
+    color: var(--md-typeset-a-color);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+
+    /* Arrow */
+    &::after {
+      width: 0.4rem;
+      height: 0.4rem;
+      border: solid currentColor;
+      border-width: 0 0.1rem 0.1rem 0;
+      transform: translateY(-25%) rotate(45deg);
+      content: "";
+    }
+  }
+
+  &[open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  /* Open menu on phones and tablets: a tinted box shows where it ends */
+  @media (max-width: 76.24em) {
+    &[open] {
+      padding: 0.6rem;
+      border-radius: 0.3rem;
+      background-color: color-mix(in srgb, var(--md-typeset-a-color) 15%, transparent);
+    }
+
+    & > summary {
+      background-color: var(--md-default-bg-color);
+    }
+  }
+
+  @media (min-width: 76.25em) {
+    position: sticky;
+    top: 4.2rem;
+    z-index: 1;
+    float: right;
+    box-sizing: border-box;
+    width: 10.8rem;
+    max-height: calc(100vh - 5rem);
+    margin: 0 -12.1rem 1.2rem 0;
+    padding: 0.2rem; /* room for the keyboard focus outline */
+    overflow-y: auto; /* scrolls if the filters outgrow the screen */
+
+    /* No menu button here, because the filters always show */
+    & > summary {
+      display: none;
+    }
+
+    /* One filter per row, except Per page and Reset, which share the last */
+    .project-filters {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 0;
+
+      & > label:not(:has([name="size"])) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* The list: a little narrower, to leave space beside the menu */
+    & + .md-typeset {
+      margin-right: 2.4rem;
+    }
+  }
+}
+
+.project-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  align-items: end;
+  gap: 0.8rem;
+  margin: 0.8rem 0 0;
+
+  & > label {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  & > label input,
+  & select,
+  & button {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.2rem; /* 44 pixels, for WCAG AAA */
+    padding: 0 0.6rem;
+    border: 1px solid var(--md-default-fg-color--light);
+    border-radius: 0.2rem;
+    background: var(--md-default-bg-color);
+    color: var(--md-default-fg-color);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  /* Reset: a solid button in the theme's header color */
+  & button {
+    border-color: transparent;
+    border-radius: 0.3rem; /* 6 pixels, like Bootstrap's buttons */
+    background: var(--md-primary-fg-color);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--emc-button-hover, var(--md-typeset-a-color));
+      color: var(--md-default-bg-color);
+    }
+  }
+}
+
+/* Status check boxes: two by two on phones, one per row beside the list,
+   where there's no room for two */
+.status-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  grid-column: 1 / -1; /* full width in the menu's grid */
+  gap: 0 0.8rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.7rem;
+
+  & legend {
+    margin-bottom: 0.2rem;
+    padding: 0;
+    font-weight: 600;
+  }
+
+  & label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-sizing: border-box;
+    min-height: 2.2rem; /* 44 pixels, for WCAG AAA */
+    cursor: pointer;
+  }
+
+  & input {
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0;
+    accent-color: var(--md-typeset-a-color);
+  }
+}
+
+.md-typeset ul.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    --icon-size: 3.4rem;
+    --indent: calc(var(--icon-size) + 0.8rem);
+
+    position: relative;
+    margin: 0;
+    padding: 1rem 0 1rem var(--indent);
+    border-top: 1px solid var(--md-default-fg-color--lighter);
+  }
+
+  & h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* Icon for the project's type, styled like the newspaper on the Blog page */
+  & .project-icon {
+    position: absolute;
+    top: 1.2rem;
+    left: 0;
+    color: var(--md-typeset-a-color);
+    opacity: 0.75; /* at least 0.6 keeps 3:1 contrast in every theme */
+    transition: opacity 0.2s;
+
+    & svg {
+      display: block;
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+  }
+
+  /* Pointing at the icon, or using the title link, shows it in full */
+  & .project-icon:hover,
+  & > li:has(h2 a:hover, h2 a:focus-visible) .project-icon {
+    opacity: 1;
+  }
+
+  /* Phones: indent only the title and facts, so the text keeps its width */
+  @media (max-width: 600px) {
+    & > li {
+      padding-left: 0;
+    }
+
+    & h2,
+    & .project-facts {
+      margin-left: var(--indent);
+    }
+  }
+}
+
+.project-list h2 a,
+.card-c h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.2rem;
+}
+
+/* Space before the badge. It's on the title, so a badge that wraps to its
+   own line on a phone still lines up with the text. */
+.project-list h2 a {
+  margin-right: 0.4rem;
+}
+
+.md-typeset .project-facts {
+  margin: 0.2rem 0 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  font-weight: 600;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.2rem;
+  }
+}
+
+/* Page links under the list, added by js/project-filters.js */
+.project-pages:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.2rem 0;
+
+  & button {
+    min-width: 2.2rem; /* 44 pixels, for WCAG AAA */
+    min-height: 2.2rem;
+    padding: 0 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 0.2rem;
+    color: var(--md-typeset-a-color);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      border-color: currentColor;
+    }
+
+    &:disabled {
+      visibility: hidden; /* holds the space, so nothing shifts */
+    }
+
+    &[aria-current] {
+      border-color: currentColor;
+      color: var(--md-default-fg-color);
+      cursor: default;
+    }
+  }
+}
+
+.project-count {
+  scroll-margin-top: 6rem; /* clears the sticky header */
+}
+
+/* Status badge, such as Coming Soon. The NEW badge is in blog.css */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.2rem;
+  background: var(--emc-soon);
+  color: var(--emc-status-text);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  .card-c__icon svg {
+    display: block;
+    width: 0.8rem;
+    height: 0.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .card-c > & {
+    position: absolute;
+    top: -0.7rem;
+    left: -0.5rem;
+  }
+}
+
+.status-badge--in-progress {
+  background: var(--emc-progress);
+}

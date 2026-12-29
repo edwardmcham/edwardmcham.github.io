@@ -1,0 +1,12 @@
+{# Zensical's language.html, plus our own wording for the link that goes
+   back to the Blog or Portfolio page. The rest comes from Zensical. #}
+{% set language = config.theme.language | d("en", true) %}
+{% import "partials/languages/" ~ language ~ ".html" as lang %}
+{% import "partials/languages/en.html" as fallback %}
+{% macro t(key) %}
+  {%- if key == "blog.index" -%}
+    Back to {{ "Portfolio" if page.parent.url == "portfolio/" else "Blog" }}
+  {%- else -%}
+    {{ lang.t(key) or fallback.t(key) or key }}
+  {%- endif -%}
+{% endmacro %}

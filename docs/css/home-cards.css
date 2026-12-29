@@ -28,6 +28,13 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
+
+  /* Desktop: four in a row once there are four projects */
+  @media (min-width: 1024px) {
+    &:has(> :nth-child(4)) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 }
 
 .card-c {
@@ -61,7 +68,7 @@
     font-weight: 600;
   }
 
-  .card-c__icon svg {
+  .card-c__soon svg {
     display: block;
     width: 2rem;
     height: 2rem;
@@ -74,7 +81,7 @@
     position: absolute;
     top: -0.9rem;
     left: -0.8rem;
-    
+
     & svg {
       display: block;
       width: 2.2rem;
@@ -84,19 +91,6 @@
 
   .card-c__body {
     padding: 0.8rem 1rem 1rem;
-  }
-
-  .card-c__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 1rem;
-    font-weight: 600;
-
-    & a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2.2rem;
-    }
   }
 
   .md-typeset & h2 {

@@ -1,0 +1,62 @@
+{# Portfolio page: Zensical's blog.html, changed to show filters and a compact list. #}
+{% extends "main.html" %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <div class="md-content__inner">
+      <header class="md-typeset">
+        <a id="__skip" tabindex="-1"></a>
+        {{ page.content }}
+      </header>
+      {% set statuses = ["New", "Coming Soon", "In Progress", "No badge"] %}
+      <details class="project-menu" hidden>
+        <summary>Filter and sort</summary>
+        <form class="project-filters" aria-label="Filter and sort">
+          <label>Title <input type="search" name="title"></label>
+          <label>Tool <select name="tool"><option value="">All tools</option></select></label>
+          <label>Type <select name="type"><option value="">All types</option></select></label>
+          <label>Sort by
+            <select name="sort">
+              <option value="">Newest first</option>
+              <option value="title">Title</option>
+              <option value="tools">Tool</option>
+              <option value="type">Type</option>
+            </select>
+          </label>
+          <fieldset class="status-filter">
+            <legend>Status</legend>
+            {% for status in statuses %}
+              <label><input type="checkbox" name="status" value="{{ status }}"> {{ status }}</label>
+            {% endfor %}
+          </fieldset>
+          <label>Per page
+            <select name="size">
+              <option>5</option>
+              <option selected>10</option>
+              <option>25</option>
+              <option value="">All</option>
+            </select>
+          </label>
+          <button type="reset">Reset</button>
+        </form>
+      </details>
+      <div class="md-typeset">
+        <p class="project-count" role="status" tabindex="-1"></p>
+        <ul class="project-list">
+          {% for post in posts %}
+            {% set project = post.meta %}
+            {% set type = config.extra.portfolio_types[project.type | lower] | d({"name": project.type, "icon": "file-text"}) %}
+            {% set status = project.status | title if project.status else "No badge" %}
+            <li class="project" data-title="{{ post.title }}" data-type="{{ type.name }}" data-tools="{{ project.tools | join("|") }}" data-status="{{ status }}">
+              <a class="project-icon" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
+                {% include ".icons/lucide/" ~ type.icon ~ ".svg" %}
+              </a>
+              <h2><a href="{{ post.url | url }}">{{ post.title }}</a> {% include "partials/project-badge.html" %}</h2>
+              {% include "partials/project-facts.html" %}
+            </li>
+          {% endfor %}
+        </ul>
+        <nav class="project-pages" aria-label="Portfolio pages" hidden></nav>
+      </div>
+    </div>
+  </div>
+{% endblock %}

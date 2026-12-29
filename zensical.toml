@@ -11,12 +11,12 @@ site_description = "EDWARD McHAM | Senior Technical Writer / Documentation Engin
 site_author = "Edward McHam"
 site_url = "https://emcham.io/"
 
-# "Blog" points to index.md — the home page doubles as the blog's
-# landing page rather than having its own separate blog/index.md.
+# Blog and Portfolio each have their own index.md, which is a list page
+# that the blog plugin fills in.
 nav = [
     { "Home" = "index.md" },
     { "Resume" = "resume.md" },
-    { "Portfolio" = "portfolio.md" },
+    { "Portfolio" = "portfolio/index.md" },
     { "Blog" = "blog/index.md" },
 ]
 
@@ -31,6 +31,7 @@ extra_css = [
     "css/theme-menu.css",
     "css/back-to-top.css",
     "css/blog.css",
+    "css/portfolio.css",
     "css/home.css",
     "css/home-hero.css",
     "css/home-cards.css",
@@ -41,6 +42,21 @@ extra_css = [
 extra_javascript = [
     "js/glightbox.min.js",
     { path = "js/main.js", type = "module" },
+]
+
+# Plugins. Two blog plugins need the list form. It is written inline, not
+# as [[project.plugins]], because the Zensical Studio extension reports an
+# error for that form. TOML 1.0 needs each { } entry to stay on one line.
+plugins = [
+    { minify = { minify_html = true, minify_css = true, minify_js = true, css_files = ["css/*.css"], js_files = ["js/*.js"], minify_inline_css = true, minify_inline_js = true } },
+    { privacy = { assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"] } },
+
+    # Blog: posts are in docs/blog/posts. The two post_url settings keep
+    # the addresses that the posts had before the plugin.
+    { blog = { post_url_format = "{date}/{file}", post_url_date_format = "yyyy/MM/dd", archive = false, pagination = false } },
+
+    # Portfolio: a second blog. Projects are in docs/portfolio/posts.
+    { blog = { blog_dir = "portfolio", post_url_format = "{file}", archive = false, pagination = false, post_readtime = false } },
 ]
 
 [project.theme]
@@ -98,6 +114,15 @@ toggle.name = "Dark"
 # -----------------------------------------------------------------------
 [project.extra]
 site_author_email = "edward.mcham@gmail.com"
+
+# Project types. The name in quotes on the left is all lowercase, so capitals
+# in a project file don't matter. Icons: https://lucide.dev/icons/
+[project.extra.portfolio_types]
+"api documentation" = { name = "API documentation", icon = "file-json" }
+"developer guide" = { name = "Developer guide", icon = "square-terminal" }
+"localization" = { name = "Localization", icon = "languages" }
+"reference" = { name = "Reference", icon = "book-open-text" }
+"website" = { name = "Website", icon = "panels-top-left" }
 
 # -----------------------------------------------------------------------
 # Single source of truth for every contact/social icon on the site — both
@@ -195,23 +220,3 @@ height = "auto"
 # site-wide, not just on pages that opt in individually.
 [project.markdown_extensions.zensical.extensions.macros]
 render_by_default = true
-
-[project.plugins.minify]
-minify_html = true
-minify_css = true
-minify_js = true
-css_files = ["css/*.css"]
-js_files = ["js/*.js"]
-minify_inline_css = true
-minify_inline_js = true
-
-[project.plugins.privacy]
-assets_include = ["fonts.googleapis.com/*", "fonts.gstatic.com/*"]
-
-# Blog: posts are in docs/blog/posts. The two post_url settings keep
-# the addresses that the posts had before the plugin.
-[project.plugins.blog]
-post_url_format = "{date}/{file}"
-post_url_date_format = "yyyy/MM/dd"
-archive = false
-pagination = false

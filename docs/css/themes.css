@@ -2,9 +2,11 @@
    Change a color here and it changes everywhere it is used. */
 
 :root {
-  --emc-badge: currentColor;
   --emc-new: #39ff14; /* bright green */
   --emc-new-shadow: drop-shadow(0 0 2px #39ff14) drop-shadow(0 0 5px #1fbf00);
+  --emc-progress: #6b4300; /* dark amber */
+  --emc-soon: #1f3f77; /* dark blue */
+  --emc-status-text: #fff;
   --emc-pdf: darkred;
 }
 
@@ -20,6 +22,9 @@
 
 [data-md-color-scheme="slate"] {
   --emc-pdf: #ff8a80; /* light red */
+  --emc-progress: #f2d28c; /* creamy yellow */
+  --emc-soon: #a9c4f5; /* light blue */
+  --emc-status-text: #111;
 }
 
 /* Code colors with AAA contrast */
@@ -78,4 +83,11 @@ body:has(#__palette_0:checked) {
   --emc-button-hover: #c8cad0; /* light gray */
   --md-primary-fg-color: #7b1e3a; /* maroon */
   --md-typeset-a-color: #efabbb; /* lighter, so links stay readable */
+}
+
+/* Color of links while you point at them. Zensical's blue is too dim for
+   WCAG AAA, so this uses each theme's link color. */
+[data-md-color-scheme] {
+  --md-accent-fg-color: var(--md-typeset-a-color);
+  --md-accent-bg-color: var(--md-default-bg-color); /* text on top of it */
 }

@@ -1,0 +1,10 @@
+{# Type, tools, date, description and links for one project. #}
+<p class="project-facts">{{ (config.extra.portfolio_types[project.type | lower] | d({"name": project.type})).name }} · {{ project.tools | join(", ") }}{% if not project.status %} · <time datetime="{{ project.date }}">{{ post.config.date.created | date }}</time>{% endif %}</p>
+<p>{{ project.description }}</p>
+{% if project.outputs %}
+  <p class="project-links">
+    {% for output in project.outputs %}
+      <a href="{{ output.url }}">{{ output.name }}</a>
+    {% endfor %}
+  </p>
+{% endif %}
