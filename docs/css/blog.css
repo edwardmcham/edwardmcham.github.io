@@ -126,6 +126,11 @@
   min-height: 2.2rem;
 }
 
+/* Bold titles, as on the Portfolio page */
+.md-post--excerpt h2 .toclink {
+  font-weight: 600;
+}
+
 /* Icon beside each post on the Blog page. It repeats the title link, so
    it's hidden from screen readers and skipped by the Tab key. */
 .md-post--excerpt {
