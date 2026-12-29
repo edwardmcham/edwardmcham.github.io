@@ -1,0 +1,10 @@
+{# A blog post's date and reading time. css/blog.css shows them only on narrow
+   screens. On wide screens, Zensical shows them beside the post. #}
+{% if page.config and page.config.date %}
+  <p class="post-details">
+    <span>{% include ".icons/" ~ config.theme.icon.blog.date ~ ".svg" %} <time datetime="{{ page.config.date.created }}">{{ page.config.date.created | date }}</time></span>
+    {% if page.config.readtime %}
+      <span>{% include ".icons/" ~ config.theme.icon.blog.readtime ~ ".svg" %} {{ page.config.readtime }} min read</span>
+    {% endif %}
+  </p>
+{% endif %}

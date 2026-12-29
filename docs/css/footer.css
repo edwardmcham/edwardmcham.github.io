@@ -19,6 +19,34 @@
   opacity: 1;
 }
 
+/* Phones: Zensical hides the previous page's title to save space. Show it, and
+   put the two links in their own rows, so that long titles have room. */
+@media (max-width: 44.98em) {
+  .md-footer__inner:not([hidden]) {
+    flex-direction: column;
+    padding-block: 0.4rem;
+  }
+
+  .md-footer__link {
+    align-items: center;
+    width: 100%;
+    margin-block: 0;
+  }
+
+  .md-footer__link--prev .md-footer__title {
+    display: block;
+  }
+
+  .md-footer__title {
+    margin-block: 0.4rem;
+    padding-inline: 0.4rem;
+
+    .md-ellipsis {
+      white-space: normal; /* wraps instead of cutting the title short */
+    }
+  }
+}
+
 /* Copyright line: darker, so it is easier to read */
 .md-copyright {
   color: var(--md-footer-fg-color--light);
