@@ -135,8 +135,10 @@
   }
 }
 
+/* There, hide Zensical's copy, and the date in a project's facts */
 @media (max-width: 76.24em) {
-  .md-content--post:has(.post-details) > .md-sidebar--post {
+  .md-content--post:has(.post-details) > .md-sidebar--post,
+  .post-details ~ .project-facts .project-date {
     display: none;
   }
 }
