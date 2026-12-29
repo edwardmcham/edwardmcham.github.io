@@ -26,7 +26,7 @@ export function initProjectFilters() {
     const found = projects.filter(({ dataset }) => {
       return (
         dataset.title.toLowerCase().includes(title.trim().toLowerCase()) &&
-        (!tool || dataset.tools.split("|").includes(tool)) &&
+        (!tool || dataset.tools.toLowerCase().split("|").includes(tool.toLowerCase())) &&
         (!type || dataset.type === type) &&
         (!statuses.length || statuses.includes(dataset.status))
       );
@@ -91,5 +91,8 @@ export function initProjectFilters() {
 }
 
 function addOptions(select, values) {
-  [...new Set(values)].filter(Boolean).sort().forEach((value) => select.add(new Option(value)));
+  // One entry per name, whatever its capitals. The oldest project comes last,
+  // so its spelling is the one that stays.
+  const names = new Map(values.map((value) => [value.toLowerCase(), value]));
+  [...names.values()].sort().forEach((name) => select.add(new Option(name)));
 }

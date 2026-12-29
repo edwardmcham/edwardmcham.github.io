@@ -45,9 +45,8 @@
           {% for post in posts %}
             {% set project = post.meta %}
             {% set type = config.extra.portfolio_types[project.type | lower] | d({"name": project.type, "icon": "file-text"}) %}
-            {% set tools = project.tools | select("in", config.extra.portfolio_tools) | join("|") %}
             {% set status = project.status | title if project.status else "No badge" %}
-            <li class="project" data-title="{{ post.title }}" data-type="{{ type.name }}" data-tools="{{ tools }}" data-status="{{ status }}">
+            <li class="project" data-title="{{ post.title }}" data-type="{{ type.name }}" data-tools="{{ project.tools | join("|") }}" data-status="{{ status }}">
               <a class="project-icon" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
                 {% include ".icons/lucide/" ~ type.icon ~ ".svg" %}
               </a>

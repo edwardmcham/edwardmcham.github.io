@@ -155,7 +155,7 @@ def define_env(env):
                 first = spelling.setdefault(tool.lower(), tool)
                 if tool != first:
                     print(f'CHECK TOOL "{tool}" in {project["rel"]}: an older project uses "{first}"')
-                    
+
         projects.sort(key=lambda p: (p.get("pin", False), p["date"]), reverse=True)
         return projects
 
@@ -165,7 +165,7 @@ def define_env(env):
         html = []
         for project in _get_projects()[:count]:
             if "status" in project:
-                status = project["status"]
+                status = project["status"].title()  # "in progress" becomes "In Progress"
                 name = status.lower().replace(" ", "-")
                 badge = f'<span class="status-badge status-badge--{name}">{icon_svg(project["icon"])}{status}</span>'
             else:
