@@ -121,52 +121,71 @@ def define_env(env):
     _icon_cache = {}
 
     # -----------------------------------------------------------------
-    # Portfolio cards — used by docs/index.md. Builds one card for each
-    # entry in data/portfolio.yml, in the same order as the file.
+    # Portfolio cards on the home page. The Portfolio page itself comes
+    # from the second blog plugin in zensical.toml. This macro works
+    # like recent_posts(): it reads docs/portfolio/posts, newest first.
     #
-    # Required: title, description, and either image, or status + icon.
-    # Optional: links (a list of name + url pairs), and date
-    # (YYYY-MM-DD), which shows a NEW badge for 14 days.
-    #
-    # Zensical's preview doesn't notice edits to the YAML file, so run
-    # start-site.bat after changing it.
+    # Required in each file: title, date, description, type, tools, and
+    # either image, or status + icon.
+    # Optional: pin (true keeps it first) and outputs (name + url pairs).
     # -----------------------------------------------------------------
-    @env.macro
-    def portfolio_cards():
-        """Build the home page's cards from data/portfolio.yml."""
-        with open("data/portfolio.yml", encoding="utf-8") as f:
-            cards = yaml.safe_load(f)
+    def _get_projects():
+        """Read every project in docs/portfolio/posts, pinned ones first."""
+        projects = []
+        for path in glob.glob(os.path.join(docs_dir, "portfolio", "posts", "*.md")):
+            project, _ = _read_frontmatter(path)
 
+            missing = [key for key in ("title", "date", "description", "type", "tools") if not project.get(key)]
+            if "image" not in project and "status" not in project:
+                missing.append("image or status")
+            if "status" in project and "icon" not in project:
+                missing.append("icon")
+            if missing:
+                print(f"SKIPPED {path}: add {', '.join(missing)}")
+                continue
+
+            project["date"] = datetime.fromisoformat(str(project["date"]))
+            project["rel"] = os.path.relpath(path, docs_dir).replace("\\", "/")
+            projects.append(project)
+
+        projects.sort(key=lambda p: (p.get("pin", False), p["date"]), reverse=True)
+        return projects
+
+    @env.macro
+    def portfolio_cards(count=4):
+        """Build the home page's cards for the first few projects."""
         html = []
-        for card in cards:
-            if "image" in card:
-                top = f'<img src="{card["image"]}" alt="" loading="lazy">'
+        for project in _get_projects()[:count]:
+            if "status" in project:
+                status = project["status"]
+                name = status.lower().replace(" ", "-")
+                badge = f'<span class="status-badge status-badge--{name}">{icon_svg(project["icon"])}{status}</span>'
             else:
-                top = f'<div class="card-c__soon">{icon_svg(card["icon"])}{card["status"]}</div>'
+                badge = NEW_POST_BADGE.format(date=project["date"].isoformat())
+
+            if "image" in project:
+                top = f'<img src="{project["image"]}" alt="" loading="lazy">'
+            else:
+                top = f'<div class="card-c__soon">{icon_svg(project["icon"])}</div>'
 
             links = ""
-            for link in card.get("links", []):
-                links += f'<a href="{link["url"]}">{link["name"]}</a>\n'
+            for output in project.get("outputs", []):
+                links += f'<a href="{output["url"]}">{output["name"]}</a>\n'
             if links:
-                links = f'<p class="card-c__links">{links}</p>'
+                links = f'<p class="project-links">{links}</p>'
 
-            badge = ""
-            if "date" in card:
-                badge = NEW_POST_BADGE.format(date=card["date"])
-                
             html.append(f"""
               <article class="card-c">
                 {badge}
                 {top}
                 <div class="card-c__body">
-                  <h2>{card["title"]}</h2>
-                  <p>{card["description"]}</p>
+                  <h2><a href="{project["rel"]}">{project["title"]}</a></h2>
+                  <p>{project["description"]}</p>
                   {links}
                 </div>
               </article>""")
         return "".join(html)
 
-        
     def _read_icon(name):
         """Read one .svg file from docs/assets/icons/ once, cache it."""
         if name not in _icon_cache:

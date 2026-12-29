@@ -3,6 +3,7 @@ export function initProjectFilters() {
   const form = document.querySelector(".project-filters");
   if (!form) return; // not the Portfolio page
 
+  const menu = form.closest("details");
   const list = document.querySelector(".project-list");
   const count = document.querySelector(".project-count");
   const pages = document.querySelector(".project-pages");
@@ -16,6 +17,10 @@ export function initProjectFilters() {
   function update() {
     const { title, tool, type, sort, size } = Object.fromEntries(new FormData(form));
     const statuses = new FormData(form).getAll("status"); // every checked box
+
+    // Say how many filters are on, because a closed menu hides them
+    const on = [title.trim(), tool, type, ...statuses].filter(Boolean).length;
+    menu.firstElementChild.textContent = on ? `Filter and sort (${on} on)` : "Filter and sort";
 
     // 1. Keep the projects that match the filters
     const found = projects.filter(({ dataset }) => {
@@ -75,7 +80,8 @@ export function initProjectFilters() {
   form.addEventListener("input", startOver);
   form.addEventListener("reset", () => setTimeout(startOver)); // wait for the fields to clear
   form.addEventListener("submit", (event) => event.preventDefault()); // Enter must not reload the page
-  form.hidden = false;
+  menu.open = matchMedia("(min-width: 76.25em)").matches; // open beside the list on wide screens
+  menu.hidden = false;
   update();
 }
 

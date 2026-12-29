@@ -1,36 +1,4 @@
-/* Icons: badges, contact icons, external-link arrows and nav tabs. */
-
-/* Badge icons on the Portfolio page. Each one is an SVG used as a mask,
-   so it takes the theme's color. */
-.badge-icon {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  vertical-align: middle;
-  background-color: var(--emc-badge);
-  mask: var(--icon) no-repeat 0 0 / contain;
-
-  & + a {
-    margin-left: 0.3em;
-    vertical-align: middle;
-  }
-}
-
-.badge-icon--github {
-  --icon: url("../assets/icons/github.svg");
-}
-
-.badge-icon--html {
-  --icon: url("../assets/icons/monitor.svg");
-}
-
-.badge-icon--new {
-  --icon: url("../assets/icons/rocket.svg");
-}
-
-.badge-icon--pdf {
-  --icon: url("../assets/icons/file-pdf.svg");
-}
+/* Icons: contact icons, external-link arrows and nav tabs. */
 
 /* Contact icon row on the Home and Resume pages */
 .social-icons {

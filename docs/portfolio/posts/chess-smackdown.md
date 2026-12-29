@@ -2,7 +2,6 @@
 template: project.html
 title: Chess Smackdown Rule Book
 date: 2026-08-11
-pin: true
 description: A rules reference for a custom chess variant, single-sourced in MadCap Flare to an HTML5 site and a PDF.
 type: Reference
 tools:

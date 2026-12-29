@@ -2,7 +2,6 @@
    Change a color here and it changes everywhere it is used. */
 
 :root {
-  --emc-badge: currentColor;
   --emc-new: #39ff14; /* bright green */
   --emc-new-shadow: drop-shadow(0 0 2px #39ff14) drop-shadow(0 0 5px #1fbf00);
   --emc-progress: #6b4300; /* dark amber */
