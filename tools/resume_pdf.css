@@ -4,11 +4,16 @@
   --blue: #1f497d; /* 7:1 or better, for WCAG AAA */
 }
 
-/* Every page. No running header or page number: an ATS reads them as part of
-   whichever job they land in. */
+/* Every page. Don't add a header or page number here: an ATS would read it as
+   part of a job. resume_pdf.py draws them as shapes instead. */
 @page {
   size: Letter;
-  margin: 0.65in 0.85in;
+  margin: 0.8in 55.7pt 0.65in 0.85in; /* The top leaves room for the header and its line */
+}
+
+/* Page 1 has no header */
+@page :first {
+  margin-top: 30pt; /* Level with the top of the pictures */
 }
 
 body {
@@ -29,10 +34,9 @@ p {
 
 /* Name, job title, and contact lines */
 h1 {
-  margin: 0;
+  margin: 16.8pt 0 0;
   color: var(--blue);
   font-size: 19pt;
-  font-variant: small-caps;
   line-height: 24pt;
 }
 
@@ -45,40 +49,87 @@ h1 {
   font-weight: bold;
 }
 
+/* Moon boy, the same size as the QR code */
+header img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50pt;
+}
+
+/* With a picture, center the name and job title on it. The line stays put. */
+.pictures h1 {
+  margin-top: 5.4pt;
+}
+
+.pictures .title {
+  padding-bottom: 17.4pt;
+}
+
+/* The gap between moon boy and the text is 66pt minus his 50pt width */
+.moon-boy h1,
+.moon-boy .title {
+  padding-left: 66pt;
+}
+
 .contact {
-  margin: 4pt 0 8pt;
+  margin: 4pt 0 0;
   font-size: 9pt;
 }
 
-/* Section headings: small caps on a gray band */
+.contact + .contact {
+  margin: 0 0 8pt;
+}
+
+/* Section headings: capitals on a gray band. Don't use small caps here: they split
+   each heading into separate letters, and an ATS then misses the section. */
 h2 {
-  margin: 8pt -1.5pt 9pt;
+  margin: calc(8pt + var(--extra, 0pt)) 4pt 9pt -1.5pt; /* resume_pdf.py sets --extra to fill a page */
   padding: 0 1.5pt;
   background: #f2f2f2;
   color: var(--blue);
-  font-size: 16pt;
-  font-variant: small-caps;
+  font-size: 13pt;
   line-height: 18.7pt;
+  text-transform: uppercase;
   break-after: avoid;
   print-color-adjust: exact;
 }
 
 /* Job titles, kept with the employer line below them */
 h3 {
-  margin: 9pt 0 1pt;
+  margin: calc(9pt + var(--extra, 0pt)) 0 1pt;
   color: var(--blue);
   font-size: 12pt;
-  font-variant: small-caps;
   line-height: 15.6pt;
   break-after: avoid;
 }
 
-h2 + h3 {
+h2 + .job h3 {
   margin-top: 0;
 }
 
-h3 + p:has(+ ul) {
-  break-after: avoid;
+/* One job: its title, employer line, and bullets. Never split it between pages. */
+.job {
+  break-inside: avoid;
+}
+
+/* In jobs, make the employer bold instead of the title, so OpenResume can tell which is which */
+.job:has(> ul, > p + p) h3 {
+  font-weight: normal;
+}
+
+.job:has(> ul, > p + p) h3 + p > em:first-child {
+  font-weight: bold;
+}
+
+/* Keep the employer line close to the text below it, so an ATS reads one job */
+h3 + p {
+  margin-bottom: 3pt;
+}
+
+/* Gaps wider than one letter, so an ATS doesn't read "Employer |" as the name */
+.pipe {
+  margin: 0 3pt 0 4pt;
 }
 
 /* Lists: round bullets, then dashes. Don't use "position" here: Chrome would
@@ -87,6 +138,7 @@ ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  break-inside: avoid;
 }
 
 li {
@@ -94,6 +146,11 @@ li {
   padding-left: 24pt;
   text-indent: -24pt;
   break-inside: avoid;
+}
+
+/* Extra space between bullets when a page has room to fill */
+li + li {
+  margin-top: calc(3pt + var(--extra, 0pt));
 }
 
 li::before {
@@ -120,4 +177,25 @@ li li::before {
 sup {
   font-size: 7pt;
   line-height: 0;
+}
+
+/* Keep the space at the end of each line. Without it, text saved from the PDF
+   joins the last word of one line to the first word of the next. */
+h1,
+h3,
+p,
+li:not(:has(ul)) {
+  white-space: break-spaces;
+}
+
+/* Straight left and right edges. Each line keeps a space at its end for ATSs, so the
+   right page margin above is one character (5.5pt) narrower, and the header and
+   section headings make up the difference. */
+p,
+li {
+  text-align: justify;
+}
+
+header {
+  margin-right: 5.5pt;
 }
