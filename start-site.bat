@@ -40,6 +40,11 @@ echo Starting Zensical dev server in its own window...
 REM "start" opens a new window, so the server's build messages don't
 REM mix with your commands. The first quoted text is the window's title.
 start "Zensical preview" py -m zensical serve
+
+echo Starting the resume watcher in its own window...
+REM It rebuilds the resume PDF whenever you save docs\resume.md.
+start "Resume watcher" "%~dp0.venv\Scripts\python.exe" "%~dp0tools\watch_resume.py"
+
 echo Waiting for the dev server to finish its first build...
 
 :waitloop

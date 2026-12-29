@@ -19,13 +19,19 @@ tags:
 
 ## Professional Summary
 
-Senior Technical Writer / Documentation Engineer who enjoys using AI to automate and streamline information architecture workflows and enhance user experience. Clients include IT administrators, compliance teams, medical staff, and multilingual audiences.
+Senior Technical Writer / Documentation Engineer who uses AI to automate and streamline information architecture workflows and enhance user experience. Clients include IT administrators, compliance teams, medical staff, and multilingual audiences.
 
-Former DoD Secret clearance (2002–2009); available for re-investigation.
+Former DoD Secret clearance; available for re-investigation.
 
 ## Skills
 
-AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal, FrameMaker, Git, HTML, Information Architecture, internationalization (i18n), Jira, JavaScript, JSON, Less, localization (l10n), Markdown, MkDocs, Oxygen XML, Postman, Sass, SharePoint, Swagger, UI/UX, VBA, Visio, VS Code, WordPress, YAML
+- **AI tools:** Claude, ChatGPT, Copilot
+- **Docs-as-code:** Git, GitHub, Markdown, Zensical, MkDocs, VS Code, YAML, JSON, HTML, CSS
+- **Authoring:** FrameMaker, Oxygen XML, DITA, Information Architecture, UI/UX
+- **API documentation:** Postman, Swagger
+- **Localization:** internationalization (i18n), localization (l10n)
+- **Collaboration and design:** Confluence, Jira, SharePoint, Azure VMs, Balsamiq, Visio
+- **Web:** JavaScript, Sass, WordPress, Drupal
 
 ## Work Experience
 
@@ -33,10 +39,10 @@ AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal
 
 *SteelCloud LLC* | *Ashburn, VA* | *Feb 2023 – Present*
 
-- Using FrameMaker to single-source user, installation, and quick reference guides for ConfigOS MPO, which automates DISA STIG/CIS endpoint compliance for IT security administrators.
-- Overseeing conversion from PDF documentation to [Zensical](https://zensical.org/), providing the following benefits:
+- Using FrameMaker to single-source user, installation, and quick reference guides for ConfigOS MPO, which automates DISA STIG/CIS endpoint compliance for IT teams.
+- Proposed conversion from PDF documentation to in-app Help via [Zensical](https://zensical.org/), providing the following benefits:
 
-    - Fast and searchable
+    - Fast and searchable   
     - Mobile and printer-friendly
     - Easily authored in Markdown
     - Easily peer-reviewed and version-controlled via GitHub
@@ -49,7 +55,7 @@ AI, Azure VMs, Balsamiq, ChatGPT, Claude, Confluence, Copilot, CSS, DITA, Drupal
 
 *Baxter International* | *Remote* | *Jun 2022 – Feb 2023*
 
-- Used FrameMaker to streamline updates to Instructions for Use (IFUs) across 24 languages, ensuring medical device regulatory compliance and reducing translation costs.
+- Used FrameMaker to update Instructions for Use (IFUs) across 24 languages, ensuring medical device regulatory compliance and reducing translation costs.
 - Applied DITA-based structured authoring in Oxygen XML across numerous medical device user manuals for clinicians and regulatory reviewers.
 
 ### Technical Writer / Web Developer
@@ -93,7 +99,7 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 
 - Built original website with course schedule, online registration, and searchable library of TB-related content.
 - Used SQL Server and Access VBA forms to update course offerings, collect online registrations, and generate Word/Excel reports for the CDC and Texas Department of State Health Services (DSHS).
-- Built an in-house Access database that replaced a paper/fax system from 13 states with digital medical records. VBA forms standardized and eliminated repetitive data entry, significantly streamlining Word/Excel report generation for the CDC and Texas DSHS.
+- Built in-house Access database that replaced a paper/fax system from 13 states with digital medical records. Built intelligent VBA forms to standardize data entry, significantly streamlining Word/Excel report generation for the CDC and Texas DSHS.
 
 ### Technical Writer
 
@@ -102,34 +108,22 @@ Used HTML, CSS, JS, jQuery, and MVC to update store pages.
 - Wrote documentation for the Emergency Management System (EMSe), a web application supporting incident response operations.
 - Developed single-sourcing workflow: 5 HTML/PDF deliverables from one FrameMaker file, eliminating duplicate work and ensuring 100% accuracy.
 
-### Desktop Publisher
-
-*DynCorp (Stewart & Stevenson)* | *Sealy, TX* | *1993 – 1995*
-
-- Used WordPerfect 5.1 (DOS) and MIL-STD-38784 to maintain technical manuals for M1078/M1083 Tactical Vehicle Systems.
-- Used Excel to create layout, grammar, and illustration checklists that significantly reduced government client feedback.
-- Advocated linking rather than embedding AutoCAD illustrations into WordPerfect files, thereby:
-
-    - Ensuring illustrations stayed current.
-    - Reducing the average master document file size by 98%.
-    - Eliminating frequent PC crashes and file corruption due to RAM limits.
-
 ## Education
 
 ### Bachelor of Science, Computer Information Systems
 
-East Texas Baptist University | *Marshall, TX*
+*East Texas Baptist University* | *Marshall, TX*
 
 ## Certifications and Memberships
 
 ### Technical Writer Certification
 
-[Technical Writer HQ](https://technicalwriterhq.com/wp-content/uploads/2026/06/Edward-McHam.pdf) | *June 2026*
+*[Technical Writer HQ](https://technicalwriterhq.com/wp-content/uploads/2026/06/Edward-McHam.pdf)* | *June 2026*
 
 ### API Documentation
 
-University of Washington (online) | *December 2025*
+*University of Washington (online)* | *December 2025*
 
 ### ATD TechComm SIG
 
-[Florida Suncoast Chapter](https://atdsuncoast.org/techcomm/)
+*[Florida Suncoast Chapter](https://atdsuncoast.org/techcomm/)*
