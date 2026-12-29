@@ -12,6 +12,7 @@ emcham.io — Edward McHam's resume/portfolio/blog site, built with [Zensical](h
 - **Manual build:** `zensical build --clean` (output goes to `site/`, which is gitignored — never hand-edit it).
 - **Manual serve:** `zensical serve --open`.
 - **Scaffold a new blog post:** `.\New-BlogPost.ps1` — prompts for a title, creates `docs/blog/posts/YYYY/MM/DD/HH-mm-ss-slug.md` with front matter (`title`, `date`, `tags`) and a `<!-- more -->` marker, then opens it in VS Code. Always use this instead of hand-creating post files — the filename/front matter conventions matter (see Architecture below).
+- **Scaffold a new portfolio project:** `.\New-PortfolioPost.ps1` — prompts for a title, type and tools, then creates `docs/portfolio/posts/slug.md` and opens it in VS Code.
 - No test suite or linter is configured in this repo.
 
 ## Architecture
@@ -46,7 +47,7 @@ Never duplicate YAML front matter in a post file — each post needs exactly one
 
 ### Theme overrides (`overrides/partials/`, set via `custom_dir` in `zensical.toml`)
 
-`social.html` and `copyright.html` each document their own changes inline. `palette.html` replaces the theme button with a menu. `header.html` is a copy of Zensical's file with one change: the site name links to the home page.
+`social.html` and `copyright.html` each document their own changes inline. `palette.html` replaces the theme button with a menu.
 
 ### Styles (`docs/css/`)
 
