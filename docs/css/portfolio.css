@@ -1,7 +1,7 @@
 /* Portfolio page and project pages. Markup: overrides/portfolio.html, overrides/project.html */
 
-/* Filter menu: closed above the list on phones, open beside it on wide
-   screens. js/project-filters.js opens it. */
+/* Filters: always visible beside the list on wide screens, in a closed menu
+   above it on others. js/project-filters.js opens and closes it. */
 .project-menu {
   margin: 1.2rem 0;
 
@@ -58,10 +58,16 @@
     padding: 0.2rem; /* room for the keyboard focus outline */
     overflow-y: auto; /* scrolls if the filters outgrow the screen */
 
+    /* No menu button here, because the filters always show */
+    & > summary {
+      display: none;
+    }
+
     /* One filter per row, except Per page and Reset, which share the last */
     .project-filters {
       grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
+      margin: 0;
 
       & > label:not(:has([name="size"])) {
         grid-column: 1 / -1;

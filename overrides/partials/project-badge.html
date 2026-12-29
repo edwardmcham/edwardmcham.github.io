@@ -1,7 +1,7 @@
 {# Status badge, such as In Progress. js/new-badges.js shows the NEW badge. #}
 {% if project.status %}
   <span class="status-badge status-badge--{{ project.status | lower | replace(" ", "-") }}">
-    <span class="card-c__icon" aria-hidden="true">{% include ".icons/" ~ project.icon ~ ".svg" %}</span>{{ project.status }}
+    <span class="card-c__icon" aria-hidden="true">{% include ".icons/" ~ project.icon ~ ".svg" %}</span>{{ project.status | title }}
   </span>
 {% else %}
   <span class="new-badge" role="img" aria-label="New" data-date="{{ project.date }}" hidden>{% include ".icons/material/new-box.svg" %}</span>

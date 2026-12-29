@@ -143,11 +143,19 @@ def define_env(env):
             if missing:
                 print(f"SKIPPED {path}: add {', '.join(missing)}")
                 continue
-
+                    
             project["date"] = datetime.fromisoformat(str(project["date"]))
             project["rel"] = os.path.relpath(path, docs_dir).replace("\\", "/")
             projects.append(project)
 
+        # The oldest project sets how each tool name is spelled
+        spelling = {}
+        for project in sorted(projects, key=lambda p: p["date"]):
+            for tool in project["tools"]:
+                first = spelling.setdefault(tool.lower(), tool)
+                if tool != first:
+                    print(f'CHECK TOOL "{tool}" in {project["rel"]}: an older project uses "{first}"')
+                    
         projects.sort(key=lambda p: (p.get("pin", False), p["date"]), reverse=True)
         return projects
 

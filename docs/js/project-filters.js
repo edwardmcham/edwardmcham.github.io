@@ -80,11 +80,16 @@ export function initProjectFilters() {
   form.addEventListener("input", startOver);
   form.addEventListener("reset", () => setTimeout(startOver)); // wait for the fields to clear
   form.addEventListener("submit", (event) => event.preventDefault()); // Enter must not reload the page
-  menu.open = matchMedia("(min-width: 76.25em)").matches; // open beside the list on wide screens
+
+  // Always open beside the list on wide screens, closed at first on others.
+  // The second line repeats this when the window changes between the two.
+  const wide = matchMedia("(min-width: 76.25em)");
+  wide.addEventListener("change", () => (menu.open = wide.matches));
+  menu.open = wide.matches;
   menu.hidden = false;
   update();
 }
 
 function addOptions(select, values) {
-  [...new Set(values)].sort().forEach((value) => select.add(new Option(value)));
+  [...new Set(values)].filter(Boolean).sort().forEach((value) => select.add(new Option(value)));
 }

@@ -10,7 +10,7 @@
       {% set statuses = ["New", "Coming Soon", "In Progress", "No badge"] %}
       <details class="project-menu" hidden>
         <summary>Filter and sort</summary>
-        <form class="project-filters">
+        <form class="project-filters" aria-label="Filter and sort">
           <label>Title <input type="search" name="title"></label>
           <label>Tool <select name="tool"><option value="">All tools</option></select></label>
           <label>Type <select name="type"><option value="">All types</option></select></label>
@@ -42,17 +42,14 @@
       <div class="md-typeset">
         <p class="project-count" role="status" tabindex="-1"></p>
         <ul class="project-list">
-          {# Icon for each project type. Names: https://lucide.dev/icons/ #}
-          {% set type_icons = {
-            "Reference": "book-open-text",
-            "Website": "panels-top-left",
-            "Developer guide": "square-terminal",
-          } %}
           {% for post in posts %}
             {% set project = post.meta %}
-            <li class="project" data-title="{{ post.title }}" data-type="{{ project.type }}" data-tools="{{ project.tools | join("|") }}" data-status="{{ project.status | d("No badge") }}">
+            {% set type = config.extra.portfolio_types[project.type | lower] | d({"name": project.type, "icon": "file-text"}) %}
+            {% set tools = project.tools | select("in", config.extra.portfolio_tools) | join("|") %}
+            {% set status = project.status | title if project.status else "No badge" %}
+            <li class="project" data-title="{{ post.title }}" data-type="{{ type.name }}" data-tools="{{ tools }}" data-status="{{ status }}">
               <a class="project-icon" href="{{ post.url | url }}" tabindex="-1" aria-hidden="true">
-                {% include ".icons/lucide/" ~ type_icons[project.type] | d("file-text") ~ ".svg" %}
+                {% include ".icons/lucide/" ~ type.icon ~ ".svg" %}
               </a>
               <h2><a href="{{ post.url | url }}">{{ post.title }}</a> {% include "partials/project-badge.html" %}</h2>
               {% include "partials/project-facts.html" %}
