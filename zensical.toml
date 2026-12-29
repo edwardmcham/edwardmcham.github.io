@@ -118,8 +118,8 @@ site_author_email = "edward.mcham@gmail.com"
 # Project types. The name in quotes on the left is all lowercase, so capitals
 # in a project file don't matter. Icons: https://lucide.dev/icons/
 [project.extra.portfolio_types]
-"api documentation" = { name = "API documentation", icon = "file-json" }
-"developer guide" = { name = "Developer guide", icon = "square-terminal" }
+"api documentation" = { name = "API Documentation", icon = "file-json" }
+"developer guide" = { name = "Developer Guide", icon = "square-terminal" }
 "localization" = { name = "Localization", icon = "languages" }
 "reference" = { name = "Reference", icon = "book-open-text" }
 "website" = { name = "Website", icon = "panels-top-left" }
