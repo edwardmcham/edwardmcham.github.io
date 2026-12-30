@@ -4,3 +4,19 @@
   <script data-goatcounter="https://emcham.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "96a9cc8e9fa444548bc6906e86731ee6"}'></script>
 {% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="me" href="https://github.com/edwardmcham">
+  <link rel="me" href="https://www.linkedin.com/in/edwardmcham">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Edward McHam",
+      "url": "https://emcham.io/",
+      "jobTitle": "Senior Technical Writer / Documentation Engineer",
+      "sameAs": ["https://github.com/edwardmcham", "https://www.linkedin.com/in/edwardmcham"]
+    }
+  </script>
+{% endblock %}
