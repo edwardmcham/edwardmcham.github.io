@@ -21,3 +21,11 @@ Thumbs.db
 docs/samples/TM-9-2320-366-20-1.pdf
 docs/samples/TM-9-2320-365-20-1.pdf
 docs/samples/TM-9-2320-366-10-1.pdf
+
+# Source files: keep these out of the public repo
+*.psd
+*.ai
+*.fm
+*.book
+*.mif
+*.flprj
