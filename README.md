@@ -29,5 +29,7 @@ Migrating [resume and portfolio][1] from WordPress to [Zensical][2].
 - Custom PowerShell script `=>` quick blog post creation based on my own custom MD template, complete w/YAML front matter `=>` blog post tagging / search filtering
 - Custom batch script `=>` starts up new VSCode terminal, builds and opens new Zensical localhost `=>` quick / easy QA
 
+Copyright (c) 2026 Edward McHam. All rights reserved. No reuse, copying or distribution without my written consent. See [LICENSE](LICENSE).
+
 [1]: https://emcham.io/
 [2]: https://zensical.org
