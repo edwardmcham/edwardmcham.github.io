@@ -42,6 +42,7 @@ extra_css = [
 extra_javascript = [
     "js/glightbox.min.js",
     { path = "js/main.js", type = "module" },
+    "js/origin-check.js",
 ]
 
 # Plugins. Two blog plugins need the list form. It is written inline, not
