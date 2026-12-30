@@ -88,7 +88,7 @@ def read_contact():
         "site": project["site_url"].rstrip("/"),
         "email": project["extra"]["site_author_email"],
         "phone": f"({digits[:3]}) {digits[3:6]}-{digits[6:]}",
-        "linkedin": next(link for link in links if "linkedin.com" in link).rstrip("/"),
+        "linkedin": next(link for link in links if link.startswith("https://www.linkedin.com/")).rstrip("/"),
     }
 
 
