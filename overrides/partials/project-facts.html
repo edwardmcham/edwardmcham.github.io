@@ -4,7 +4,7 @@
 {% if project.outputs %}
   <p class="project-links">
     {% for output in project.outputs %}
-      <a href="{{ output.url }}">{{ output.name }}</a>
+      <a href="{{ output.url }}" data-goatcounter-click="sample/{{ project.title }}/{{ output.name }}">{{ output.name }}</a>
     {% endfor %}
   </p>
 {% endif %}
