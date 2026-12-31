@@ -1,7 +1,7 @@
 ---
 title: Deploying a Zensical Portfolio Site to GitHub Pages
 date: 2026-07-03 03:30:22
-description: My first real step into docs-as-code after a career in FrameMaker: publishing a Zensical site to GitHub Pages and fixing a rejected push.
+description: "My first real step into docs-as-code after a career in FrameMaker: publishing a Zensical site to GitHub Pages and fixing a rejected push."
 tags:
   - Blog
   - Docs-as-Code

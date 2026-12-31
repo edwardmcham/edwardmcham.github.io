@@ -1,7 +1,7 @@
 ---
 title: What I Learned Debugging a Pre-1.0 Static Site Generator
 date: 2026-07-04 03:31:00
-description: What to do when a build says No issues found but the feature is missing: lessons from Zensical 0.0.46.
+description: "What to do when a build says No issues found but the feature is missing: lessons from Zensical 0.0.46."
 tags:
   - Blog
   - Docs-as-Code

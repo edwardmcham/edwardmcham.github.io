@@ -1,7 +1,7 @@
 ---
 title: 'Refactoring extra.js: One Entry Point Instead of Four'
 date: 2026-07-05 01:38:30
-description: How I combined four page-load subscriptions in extra.js into one, so the code is easier to read.
+description: "How I combined four page-load subscriptions in extra.js into one, so the code is easier to read."
 tags:
   - Blog
 ---
