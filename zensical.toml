@@ -58,6 +58,9 @@ plugins = [
 
     # Portfolio: a second blog. Projects are in docs/portfolio/posts.
     { blog = { blog_dir = "portfolio", post_url_format = "{file}", archive = false, pagination = false, post_readtime = false } },
+
+    # Redirects: old WordPress addresses that have a matching new page.
+    { redirects = { redirect_maps = { "wordpress-portfolio.md" = "portfolio/index.md" } } },
 ]
 
 [project.theme]
