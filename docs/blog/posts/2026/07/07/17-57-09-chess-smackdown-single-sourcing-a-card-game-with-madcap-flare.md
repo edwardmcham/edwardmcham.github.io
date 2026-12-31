@@ -1,6 +1,7 @@
 ---
 title: CHESS SMACKDOWN ~ Single-Sourcing a Card Game With MadCap Flare
 date: 2026-07-07 17:57:09
+description: "How I used a homemade card-battle chess game to learn MadCap Flare and publish HTML5 and PDF from one source."
 tags:
   - blog
   - MadCap Flare

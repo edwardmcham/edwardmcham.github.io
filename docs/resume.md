@@ -1,5 +1,6 @@
 ---
-title: Edward McHam Resume
+title: Edward McHam Resume, Senior Technical Writer
+description: "Resume of Edward McHam, Senior Technical Writer and Documentation Engineer: summary, skills, work experience and a PDF to download."
 icon: lucide/file-user
 tags:
   - Technical Writing

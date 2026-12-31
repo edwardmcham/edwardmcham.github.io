@@ -1,6 +1,7 @@
 ---
 title: Edward McHam, Senior Technical Writer
 template: home.html
+description: "Edward (Eddie) McHam is a Senior Technical Writer and Documentation Engineer."
 icon: lucide/home
 hide: [navigation, toc]
 ---

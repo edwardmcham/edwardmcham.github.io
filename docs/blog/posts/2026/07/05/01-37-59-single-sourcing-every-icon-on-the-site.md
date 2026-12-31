@@ -1,6 +1,7 @@
 ---
 title: Single-Sourcing Every Icon on the Site
 date: 2026-07-05 01:37:59
+description: "How I replaced icon code scattered across the site with one set of SVG files that Python and JavaScript both read."
 tags:
   - Blog
   - Docs-as-Code

@@ -1,6 +1,7 @@
 ---
 title: Single-Sourcing Contact Info with a Python Macro
 date: 2026-07-04 03:30:42
+description: "How a Python macro keeps my contact links in one place, so one change updates the footer, home page and resume."
 tags:
   - Blog
 ---
