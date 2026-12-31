@@ -1,6 +1,7 @@
 ---
 title: Generalizing Text Spacing Across a Whole Page
 date: 2026-07-05 01:38:58
+description: Why I replaced three special-case functions with one that spaces every separator on my resume page.
 tags:
   - Blog
 ---

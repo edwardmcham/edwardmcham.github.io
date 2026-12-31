@@ -1,6 +1,7 @@
 ---
 title: Filing a Bug Against the Tool I Was Learning
 date: 2026-07-07 17:55:19
+description: How a small, reproducible bug report led to a Zensical fix in three days.
 tags:
   - blog
   - Zensical
