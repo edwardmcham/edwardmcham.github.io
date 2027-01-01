@@ -178,7 +178,7 @@ def define_env(env):
 
             links = ""
             for output in project.get("outputs", []):
-                links += f'<a href="{output["url"]}">{output["name"]}</a>\n'
+                links += f'<a href="{output["url"]}" data-goatcounter-click="sample/{project["title"]}/{output["name"]}">{output["name"]}</a>\n'
             if links:
                 links = f'<p class="project-links">{links}</p>'
 
