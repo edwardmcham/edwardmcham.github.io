@@ -25,7 +25,7 @@ import segno
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import ArrayObject, BooleanObject, NameObject, NumberObject, TextStringObject
+from pypdf.generic import ArrayObject, BooleanObject, NameObject, TextStringObject
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "docs" / "resume.md"
@@ -106,6 +106,14 @@ def read_resume():
     if "{{" in body or "{%" in body:
         sys.exit("resume.md has a macro that the PDF can't show. Remove it and try again.")
     return name, title, town, body
+
+
+def read_employers():
+    """Return the company, college, or issuer under each ### heading, in order."""
+    body = read_resume()[3]
+    # The first *italic* text under the heading, or "" if there isn't any
+    employers = re.findall(r"^### .+\n+(?:\*([^*\s].*?)\*)?", body, flags=re.MULTILINE)
+    return [re.sub(r"\[(.+?)\]\(.+?\)", r"\1", employer) for employer in employers]  # Links: keep only the text
 
 
 def build_html(moon_boy, qr_code):
@@ -243,19 +251,21 @@ def finish_pdf(draft, qr_code):
     first_bookmark = outline["/First"].get_object()
     heading = first_bookmark["/Title"]  # EDWARD McHAM
     first_bookmark[NameObject("/Title")] = TextStringObject(f"RESUME: {heading}, {title}")
-    # Show the first two bookmark levels, with sections in capitals. A negative
-    # /Count keeps a section closed, so its job titles stay hidden until opened.
-    sections = 0
+    # Put sections in capitals. Chrome's bookmarks are already expanded, so they stay open.
+    employers = iter(read_employers())
     section = first_bookmark.get("/First")
     while section:
         section = section.get_object()
         section[NameObject("/Title")] = TextStringObject(section["/Title"].upper())
-        if "/Count" in section:
-            section[NameObject("/Count")] = NumberObject(-abs(section["/Count"]))
-        sections += 1
+        # Add the company, college, or issuer to each bookmark under this section
+        job = section.get("/First")
+        while job:
+            job = job.get_object()
+            employer = next(employers, "")
+            if employer:
+                job[NameObject("/Title")] = TextStringObject(f"{job['/Title']}, {employer}")
+            job = job.get("/Next")
         section = section.get("/Next")
-    first_bookmark[NameObject("/Count")] = NumberObject(sections)
-    outline[NameObject("/Count")] = NumberObject(sections + 1)
     add_header_and_footer(pdf, f"RESUME: {name}, {title}", qr_code)
     pdf.write(OUTPUT)
 

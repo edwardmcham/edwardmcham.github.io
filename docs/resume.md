@@ -14,7 +14,7 @@ tags:
 
 # Edward McHam
 
-**Senior Technical Writer / Documentation Engineer | Vienna, VA**
+**Senior Technical Writer / Documentation Engineer**
 
 {{ social_icons() }}
 
